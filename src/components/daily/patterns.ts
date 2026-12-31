@@ -1,3 +1,4 @@
+import { LIMITS } from '@/data/limits';
 import type { CycleInfo } from '@/lib/cycle';
 import { addMonths, diffDays, type ISODate, makeISO, parts } from '@/lib/dates';
 import type { AppState, Period } from '@/state/types';
@@ -16,9 +17,9 @@ export function whenItHappens(logs: AppState['logs'], periods: Period[], symptom
 }
 
 /** What to draw for each day of a finished cycle. Fertile days are counted back from its end, as in lib/cycle. */
-export function pillsOf(cycle: CycleInfo['cycles'][number], fertile: boolean, limits: { lutealDays: number; fertileBefore: number; fertileAfter: number }): ('p' | 'f' | '')[] {
-  const ovulation = cycle.length - limits.lutealDays;
-  return Array.from({ length: cycle.length }, (_, i) => (i < cycle.periodLength ? 'p' : fertile && i >= ovulation - limits.fertileBefore && i <= ovulation + limits.fertileAfter ? 'f' : ''));
+export function pillsOf(cycle: CycleInfo['cycles'][number], fertile: boolean): ('p' | 'f' | '')[] {
+  const ovulation = cycle.length - LIMITS.lutealDays;
+  return Array.from({ length: cycle.length }, (_, i) => (i < cycle.periodLength ? 'p' : fertile && i >= ovulation - LIMITS.fertileBefore && i <= ovulation + LIMITS.fertileAfter ? 'f' : ''));
 }
 
 /** "3 months" is this month and the two before it. */

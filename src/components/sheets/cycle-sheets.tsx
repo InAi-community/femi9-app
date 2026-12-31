@@ -3,7 +3,7 @@ import { LOG_TIPS, SYMPTOMS_ALL, SYMPTOMS_SHORT } from '@/data/lists';
 import { LINKS, STAGES } from '@/data/stages';
 import { addDays } from '@/lib/dates';
 import { useCycle } from '@/state/selectors';
-import { endPeriod, restoreLog, saveLog, startPeriod } from '@/state/actions';
+import { endPeriod, saveDay, startPeriod } from '@/state/actions';
 import { get, today as todayNow, update, useApp, useToday } from '@/state/store';
 import type { DayLog } from '@/state/types';
 import {
@@ -23,12 +23,10 @@ export function LogSheet({ view }: { view: 'log' | 'symptoms' }) {
   const symptoms = draft.symptoms ?? [];
 
   const save = () => {
-    saveLog(today, draft);
-    // Logging a flow outside a period means it has started.
-    if (draft.flow && draft.flow !== 'None' && !cycle.onPeriod && cycle.day > 10) startPeriod(today);
+    const undo = saveDay(today, draft);
     const tip = symptoms.find((s) => LOG_TIPS[s] && !before?.symptoms?.includes(s));
     if (tip) open('log-tip', { for: tip });
-    else { close(); savedToast({ undo: () => restoreLog(today, before), retry: save }); }
+    else { close(); savedToast({ undo, retry: save }); }
   };
 
   if (view === 'symptoms') {

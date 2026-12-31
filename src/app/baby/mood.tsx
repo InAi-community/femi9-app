@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { QuestionBar } from '@/components/progress';
 import { savedToast } from '@/components/sheets/after-save';
 import { saveAnswer } from '@/state/actions';
 import { useToday } from '@/state/store';
-import { Button, goUp, Options, Screen, Steps, T, Title, TopBar, useFrameUi } from '@/ui';
+import { Button, goUp, Options, Screen, Title, useFrameUi } from '@/ui';
 
 /** TODO(medical): only the first question is on the board. Femi9's doctor picks the final three, and when to say "talk to someone". */
 const ASK = ['felt low', 'enjoyed things less than usual', 'felt very worried or tense'];
@@ -27,11 +27,7 @@ export default function MoodCheck() {
   };
   return (
     <Screen look="qs" foot={<><Button off={!value} onPress={() => value && next(value)}>Next</Button><Button kind="text" onPress={() => next(null)}>Prefer not to say</Button></>}>
-      <TopBar back={at ? () => setAt(at - 1) : '/baby/recovery'} middle={
-        <View accessible accessibilityLabel={`Question ${at + 1} of ${ASK.length}`} style={{ flex: 1, flexDirection: 'row', gap: 6, marginLeft: 8, marginRight: 18 }}>
-          <Steps n={at + 1} of={ASK.length} />
-        </View>
-      } right={<T w={600} c="ink3" style={{ fontSize: 15, lineHeight: 21, minWidth: 44, textAlign: 'right' }}>{`${at + 1} of ${ASK.length}`}</T>} />
+      <QuestionBar back={at ? () => setAt(at - 1) : '/baby/recovery'} n={at + 1} of={ASK.length} />
       <Title sub="Your answer stays private.">{`In the last two weeks, how often have you ${ASK[at]}?`}</Title>
       <Options options={['Not at all', 'Some days', ...OFTEN]} value={value} onChange={(v) => setAnswers(answers.map((a, i) => (i === at ? v : a)))} />
     </Screen>

@@ -10,7 +10,7 @@ import { get, useApp } from '@/state/store';
 import { color } from '@/styles/tokens';
 import { buzz, Fine, glass, Icon, type IconName, type ImageName, Pic, Pop, Press, showToast, T, useFrameUi, useSheet } from '@/ui';
 
-export const allPosts = [...POSTS, TEEN_POST];
+const allPosts = [...POSTS, TEEN_POST];
 export const postOf = (id?: string) => allPosts.find((p) => p.id === id);
 
 /** Stories she has opened since the app started. TODO(backend): keep this with her account. */
@@ -26,7 +26,7 @@ const Act = ({ icon, label, on, onPress, end, hint }: { icon: IconName; label: s
   </Press>
 );
 /** Like, Ask us, Share. Under 18s have no Ask us. */
-export function PostActions({ post }: { post: Post }) {
+function PostActions({ post }: { post: Post }) {
   const liked = useApp((s) => s.liked.includes(post.id));
   const teen = useApp((s) => s.stage === 'teen');
   const { open } = useSheet();

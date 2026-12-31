@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { TESTS } from '@/data/pregnancy';
 import { LIMITS, PHONE } from '@/data/limits';
-import { ageLabel } from '@/lib/baby';
+import { ageLabel, lastGrowth } from '@/lib/baby';
 import { addDays, fmtDayMonth, fmtDurationShort, fmtMoment, fmtShort, fmtTime, plural } from '@/lib/dates';
 import { isHighBP } from '@/lib/pregnancy';
 import { lastSeven, topSymptoms, useBaby, usePregnancy } from '@/state/selectors';
@@ -29,6 +29,7 @@ function PregnancyTrack() {
   const weight = vitals.findLast((v) => v.weight);
   const bp = vitals.findLast((v) => v.upper && v.lower);
   const feel = vitals.filter((v) => v.at.startsWith(today)).flatMap((v) => v.symptoms);
+  const visits = nextVisits(today);
   const start = p && addDays(p.due, -LIMITS.pregnancyDays);
   const tests = start ? TESTS.filter((t) => p.week <= t.toWeek) : [];
   return (
@@ -42,12 +43,12 @@ function PregnancyTrack() {
           <Row title="Blood pressure" sub={bp && `Last: ${fmtDayMonth(bp.at.slice(0, 10))}`} big={!!bp} value={bp ? `${bp.upper}/${bp.lower}` : 'Add'} href="/pregnancy/log" />
           <Row title="Symptoms" sub={feel.length ? [...new Set(feel)].join(', ') : undefined} value={feel.length ? 'Today' : 'Add'} href="/pregnancy/log" />
         </Rows>
-        <Section title="Coming up">
+        {visits.length + tests.length > 0 && <Section title="Coming up">
           <Rows>
-            {nextVisits(today).map((v) => <Row key={v.date} title={v.name} sub={v.when} value={v.short} />)}
+            {visits.map((v) => <Row key={v.date} title={v.name} sub={v.when} value={v.short} />)}
             {tests.map((t) => <Row key={t.name} title={t.name} sub={`Between week ${t.fromWeek} and ${t.toWeek}`} value={p!.week >= t.fromWeek ? 'Now' : `From ${fmtShort(addDays(start!, t.fromWeek * 7))}`} />)}
           </Rows>
-        </Section>
+        </Section>}
         <Rows><Row icon="heart" title="When to see a doctor" sub="Signs worth checking" href="/pregnancy/doctor" /></Rows>
       </Screen>
       {name === 'high-bp' && bp && isHighBP(bp.upper, bp.lower) && <HighBPSheet reading={`${bp.upper}/${bp.lower}`} at={bp.at} />}
@@ -79,7 +80,7 @@ function BabyTrack() {
   const log = logs[today];
   const v = baby && vaccineGroups(baby, today);
   const next = v && [...v.late, ...v.soon, ...v.later][0];
-  const grown = baby && [...baby.growth].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const grown = baby && lastGrowth(baby);
   const steps = baby ? milestonesFor(baby, today) : [];
   return (
     <Screen tab="Track">

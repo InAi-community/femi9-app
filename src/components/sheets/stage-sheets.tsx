@@ -4,7 +4,7 @@ import { MENOPAUSE_MORE, SYMPTOMS_TEEN } from '@/data/lists';
 import { diffDays, fmtDuration, minutesBetween, toHM } from '@/lib/dates';
 import { sortPeriods } from '@/lib/cycle';
 import { numberIn } from '@/lib/validate';
-import { logBaby, restoreLog, saveLog } from '@/state/actions';
+import { logBaby, restoreLog, saveDay, saveLog } from '@/state/actions';
 import { useBaby } from '@/state/selectors';
 import { get, now, update, useApp, useToday } from '@/state/store';
 import type { AppState, BabyLog, DayLog } from '@/state/types';
@@ -17,7 +17,7 @@ export function TeenLogSheet() {
   const today = useToday();
   const before = useApp((s) => s.logs[today]);
   const [draft, setDraft] = useState<DayLog>(useFrameUi()('log', before ?? {}));
-  const save = () => { saveLog(today, draft); close(); savedToast({ undo: () => restoreLog(today, before), retry: save }); };
+  const save = () => { const undo = saveDay(today, draft); close(); savedToast({ undo, retry: save }); };
   return (
     <Sheet title="How is today?" actions={<Button onPress={save}>Save</Button>}>
       <Section title="Flow"><FlowPicker value={draft.flow} onChange={(flow) => setDraft({ ...draft, flow })} /></Section>
@@ -51,17 +51,17 @@ export function MovementSheet() {
   const { close, leave } = useSheet();
   const today = useToday();
   const [answer, setAnswer] = useState<string | null>(useFrameUi()('movement', null));
+  const keep = (a: string) => update((s) => ({ movement: [...s.movement.filter((m) => m.date !== today), { date: today, answer: a }] }));
   const save = () => {
     if (!answer) return;
-    update((s) => ({ movement: [...s.movement.filter((m) => m.date !== today), { date: today, answer }] }));
-    if (answer === 'Less than usual') return leave('/pregnancy/doctor');
+    keep(answer);
     close();
     savedToast();
   };
   return (
     <Sheet title="Has your baby moved as usual today?" actions={<Button off={!answer} onPress={save}>Save</Button>}>
       <Options options={['Yes, as usual', 'Less than usual', 'Not yet today']} value={answer}
-        onChange={(a) => { setAnswer(a); if (a === 'Less than usual') { update((s) => ({ movement: [...s.movement, { date: today, answer: a }] })); leave('/pregnancy/doctor'); } }} />
+        onChange={(a) => { setAnswer(a); if (a === 'Less than usual') { keep(a); leave('/pregnancy/doctor'); } }} />
     </Sheet>
   );
 }
@@ -127,7 +127,7 @@ export function MenoMoreSheet() {
 }
 
 /** Any bleeding after 12 months without a period always shows "Please contact a doctor". */
-export function bleedingNeedsDoctor(s: AppState, date: string) {
+function bleedingNeedsDoctor(s: AppState, date: string) {
   if (s.answers['meno-last'] === 'More than a year ago') return true;
   const last = sortPeriods(s.periods).at(-1);
   const bled = Object.entries(s.logs).filter(([d, l]) => d < date && l.bleeding).map(([d]) => d).sort().at(-1);

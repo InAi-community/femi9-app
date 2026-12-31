@@ -15,7 +15,7 @@ export default function ParentCode() {
     // TODO(backend): record the parent's consent on the server, with the number that confirmed it.
     update({ signedIn: true, stage: 'teen', consent: { ...consent, logs: true, terms: true, offers: false, at, parentAt: at } });
     router.push('/questions/teen-last');
-  }, () => router.replace('/teen/locked'));
+  }, () => router.replace('/teen/locked?who=parent'));
   const go = () => { setTried(true); if (guardian) c.verify(); };
   return (
     <Screen foot={<><Button off={!guardian || c.code.length < 6} busy={c.busy && 'Checking'} onPress={c.expired ? c.resend : go}>{c.expired ? 'Send a new code' : 'I confirm as parent'}</Button>{c.error && !c.expired && <Button kind="text" onPress={c.resend}>Send a new code</Button>}</>}>

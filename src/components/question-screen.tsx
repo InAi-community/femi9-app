@@ -7,8 +7,9 @@ import { dueDateError } from '@/lib/validate';
 import { finishQuestions, saveAnswer } from '@/state/actions';
 import { update, useApp, useToday } from '@/state/store';
 import type { Answer, StageId } from '@/state/types';
+import { QuestionBar } from './progress';
 import {
-  Button, DateField, ErrorLine, Field, MonthGrid, MonthHead, monthOf, Option, Options, pick as pickDate, Screen, Stepper, Steps, T, Title, toggleMany, TopBar,
+  Button, DateField, ErrorLine, Field, MonthGrid, MonthHead, monthOf, Option, Options, pick as pickDate, Screen, Stepper, Title, toggleMany,
 } from '@/ui';
 
 const stageOf = (id: string) => (Object.keys(FLOWS) as StageId[]).find((s) => FLOWS[s].includes(id))!;
@@ -70,11 +71,7 @@ export function QuestionScreen({ id }: { id: string }) {
   const last = at + 1 === flow.length;
   return (
     <Screen look="qs" foot={<><Button off={value === null || (Array.isArray(value) && !value.length)} onPress={tryNext}>{last ? 'Finish' : 'Next'}</Button><Button kind="text" onPress={() => next(null)}>{q.skip}</Button></>}>
-      <TopBar back={back} middle={
-        <View accessible accessibilityLabel={`Question ${n} of ${of}`} style={{ flex: 1, flexDirection: 'row', gap: 6, marginLeft: 8, marginRight: 18 }}>
-          <Steps n={n} of={of} />
-        </View>
-      } right={<T w={600} c="ink3" style={{ fontSize: 15, lineHeight: 21, minWidth: 44, textAlign: 'right' }}>{`${n} of ${of}`}</T>} />
+      <QuestionBar back={back} n={n} of={of} />
       <Title sub={q.help}>{q.title}</Title>
 
       {q.kind === 'one' && <Options options={q.choices!} value={value as string | null} onChange={pick} />}

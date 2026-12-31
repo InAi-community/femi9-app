@@ -1,6 +1,6 @@
 import { LIMITS } from '@/data/limits';
 import { VACCINES } from '@/data/baby';
-import type { Baby } from '@/state/types';
+import type { Baby, GrowthMeasure } from '@/state/types';
 import { addDays, addMonths, diffDays, type ISODate, monthsBetween, plural } from './dates';
 
 export const babyWeeks = (dob: ISODate, today: ISODate) => Math.floor(diffDays(dob, today) / 7);
@@ -21,6 +21,10 @@ export function chartMonths(baby: Baby, date: ISODate) {
   const corrected = real - ((baby.weeksEarly ?? 0) * 7) / 30.4375;
   return Math.max(0, real < LIMITS.correctedAgeUntilMonths ? corrected : real);
 }
+
+/** Her newest measurement, or the newest one that has this number. */
+export const lastGrowth = (baby: Baby, measure?: GrowthMeasure) =>
+  baby.growth.filter((g) => !measure || g[measure] != null).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
 
 export interface VaccineItem {
   id: string;

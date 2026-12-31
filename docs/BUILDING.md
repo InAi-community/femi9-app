@@ -20,6 +20,9 @@ Build by type, not one by one: lists of rows, one big answer (`Moment`), sheets,
 - `backgroundImage` (gradients) and `boxShadow` take CSS text and work on both phones. There are no CSS masks: bake a fade into the picture instead (`assets/img/*-fade.webp`).
 - Going places: `href` or `router.push` to go deeper, `goUp(parent)` to go back, `resetTo('/home')` when a flow ends. From a sheet use `leave(href)` so the sheet closes first.
 - Sheets for one page: `const { name, open, close } = useSheet()` and `{name === 'x' && <Sheet .../>}` after `<Screen>`. Sheets used by many pages are in `components/sheets`.
+- To one of the five tabs from a page above them (History, Privacy): `openTab('/ask')`. `push` and `navigate` put a second copy of all the tabs on top.
+- A page under the next one stays alive. After a send button works, set `busy` back to false, or Back finds it stuck.
+- Saving a day's log: `saveDay` in `state/actions.ts`. It holds the one rule for when bleeding starts a period, and returns the Undo.
 - A tab page goes in `src/app/(tabs)/`. Pages below it (`/track/calendar`) go in `src/app/track/`.
 - An "off" button still answers a tap by saying what is missing.
 - Anything a server must do is a function in `src/services` with `TODO(backend)`. Open questions for Femi9 are `TODO(client)` or `TODO(legal)`; medical numbers live only in `data/limits.ts`.

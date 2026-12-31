@@ -143,7 +143,7 @@ export function ringKinds(c: CycleInfo, teen = false): DayKind[] {
 /** The mark for any date, past or coming, in the day row and the calendar. */
 export function dayKind(c: CycleInfo, periods: Period[], date: ISODate): DayKind | null {
   for (const p of periods) {
-    const end = p.end ?? (p.start === c.start ? (c.onPeriod ? c.today : addDays(p.start, c.periodLength - 1)) : addDays(p.start, c.periodLength - 1));
+    const end = p.end ?? (p.start === c.start && c.onPeriod ? c.today : addDays(p.start, c.periodLength - 1));
     if (date >= p.start && date <= end) return 'period';
   }
   if (!c.hasData) return null;
@@ -152,6 +152,9 @@ export function dayKind(c: CycleInfo, periods: Period[], date: ISODate): DayKind
   if (c.fertileFrom && c.fertileTo && date >= c.fertileFrom && date <= c.fertileTo) return 'fertile';
   return null;
 }
+
+/** Periods in a row that haven't come, counted from the days late. */
+export const missedPeriods = (c: CycleInfo) => (c.hasData && c.daysLate > 0 ? Math.floor(c.daysLate / c.length) + 1 : 0);
 
 /** The line in the middle of the ring: what comes next. */
 export function nextLine(c: CycleInfo): string {

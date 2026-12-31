@@ -1,10 +1,6 @@
-import { File, Directory } from 'expo-file-system';
-import * as Print from 'expo-print';
-import { Platform } from 'react-native';
 import { MOODS } from '@/data/lists';
 import { cycleInfo } from '@/lib/cycle';
 import { fmtLong, fmtShort, type ISODate, parts, plural } from '@/lib/dates';
-import { device } from '@/services/device';
 import { topSymptoms } from '@/state/selectors';
 import type { AppState } from '@/state/types';
 import { summaryStart } from './patterns';
@@ -36,19 +32,4 @@ export function summaryHtml(d: Summary) {
 <p>${d.stats.map(([v, l]) => `<span class="s"><b>${v}</b>${l}</span>`).join('')}</p>
 <table>${d.rows.map(([l, v]) => `<tr><td>${safe(l)}</td><td>${v}</td></tr>`).join('')}</table>
 ${d.periods.length ? `<h2>Period dates</h2>${d.periods.map((p) => `<p>${p}</p>`).join('')}` : ''}`;
-}
-
-/**
- * Android lets her pick a folder. iPhone's share sheet has "Save to Files", and a browser's print window has "Save as PDF".
- * False when she closed the folder picker without choosing one.
- */
-export async function saveSummary(html: string): Promise<boolean> {
-  if (Platform.OS !== 'android') { await device.sharePdf(html); return Platform.OS === 'web'; }
-  let folder: Directory;
-  try { folder = await Directory.pickDirectoryAsync(); } catch { return false; }
-  const { uri } = await Print.printToFileAsync({ html });
-  const made = new File(uri);
-  folder.createFile('Femi9 activity summary', 'application/pdf').write(await made.bytes());
-  made.delete();
-  return true;
 }

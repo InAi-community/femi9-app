@@ -1,6 +1,6 @@
 /** What the phone itself does. Each one works on Android and iPhone; the web preview does the nearest thing. */
 import * as Crypto from 'expo-crypto';
-import { File, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import * as LocalAuthentication from 'expo-local-authentication';
 import * as Notifications from 'expo-notifications';
 import * as Print from 'expo-print';
@@ -55,6 +55,24 @@ export const device = {
     if (web) return Print.printAsync({ html });
     const { uri } = await Print.printToFileAsync({ html });
     await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf' });
+  },
+  /**
+   * Android lets her pick a folder. iPhone's share sheet has "Save to Files", and a browser's print window has "Save as PDF".
+   * False when she closed the folder picker without choosing one.
+   */
+  async savePdf(html: string, name: string): Promise<boolean> {
+    if (Platform.OS !== 'android') { await device.sharePdf(html); return web; }
+    let folder: Directory;
+    try { folder = await Directory.pickDirectoryAsync(); } catch { return false; }
+    const made = new File((await Print.printToFileAsync({ html })).uri);
+    folder.createFile(name, 'application/pdf').write(await made.bytes());
+    made.delete();
+    return true;
+  },
+  /** Shared PDFs stay in the app's own cache, because the other app may still be reading them. This clears them when she deletes her account. */
+  clearPdfs() {
+    if (web) return;
+    try { const made = new Directory(Paths.cache, 'Print'); if (made.exists) made.delete(); } catch { /* the phone clears its cache itself */ }
   },
 };
 

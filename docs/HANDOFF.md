@@ -47,6 +47,11 @@ Not checked: other phone sizes, large text set on the phone, TalkBack and VoiceO
 
 Before launch: AsyncStorage is **not encrypted**. Move the on-phone copy to an encrypted store (for example MMKV with a key in expo-secure-store). The server must be in India and encrypted, because the consent page says so.
 
+Also before launch, on the server side of sign-in:
+- **Tie the phone copy to the account.** Logging out keeps her logs on the phone, and any mock sign-in opens them. Real sign-in must check it is the same account, or clear the phone first. "Forgot PIN" relies on the same check.
+- **An under-18 can't sign in again** after logging out: "I already have an account" only offers Google and Apple. She needs a phone code there, and the board has no such page.
+- **PIN tries** start again when the app is closed (`app/unlock.tsx`).
+
 ## Lock screen texts
 From the PRD. A push only ever says one of these. Never the words period, pad, pregnancy or any symptom.
 | Kind | Says | Opens |
@@ -85,5 +90,5 @@ Phone differences already handled: safe areas, keyboard, Android's back button (
 - Font: the board and its style guide use **Anek** (Latin, Tamil, Devanagari), so the app does too.
 - A teen is now asked her name (`/name`), because her parent's page uses it. The board has no such page in the teen flow.
 - Hormonal birth control is never asked, though the PRD hides ovulation for women who use it. Add a question with the id `hormonal` and the rule works.
-- There is no page to add a check-up. One sample visit stands in (`components/visits.ts`).
+- There is no page to add a check-up. The sample women have one made-up visit (`components/visits.ts`); a real user sees none.
 - "Born early" doesn't ask how early: 4 weeks is assumed for the growth chart.

@@ -20,16 +20,17 @@ export default function SignIn() {
   const ui = useFrameUi();
   const { name, open, close } = useSheet();
   const returning = useApp((s) => !!s.stage && !!s.consent.at);
-  const [failed, setFailed] = useState(ui('failed', false));
+  const [failed, setFailed] = useState<'Google' | 'Apple' | null>(ui('failed', false) ? 'Google' : null);
   const [busy, setBusy] = useState(false);
   const finish = async (provider: 'google' | 'apple') => {
+    if (busy) return;
     setBusy(true);
     try {
       await auth.signIn(provider);
       close();
       if (returning) { update({ signedIn: true }); resetTo('/home'); } else router.push('/name');
     } catch {
-      setFailed(true);
+      setFailed(provider === 'apple' ? 'Apple' : 'Google');
       close();
     }
     setBusy(false);
@@ -38,10 +39,10 @@ export default function SignIn() {
     <>
       <Screen>
         <TopBar back="/birthday" />
-        {failed ? <Banner icon="alert" warn>Google sign-in didn’t finish. Please try again.</Banner> : <Pic name="v-moon" style={{ width: 230, height: 230, alignSelf: 'center', marginTop: -4, marginBottom: -20 }} />}
+        {failed ? <Banner icon="alert" warn>{`${failed} sign-in didn’t finish. Please try again.`}</Banner> : <Pic name="v-moon" style={{ width: 230, height: 230, alignSelf: 'center', marginTop: -4, marginBottom: -20 }} />}
         <Title apart sub="Sign in once, and your history comes with you if you change phones.">Keep your logs safe</Title>
         <View style={{ gap: 16 }}>
-          <Button kind="second" icon={<Google />} onPress={() => open('google')}>{failed ? 'Try Google again' : 'Continue with Google'}</Button>
+          <Button kind="second" icon={<Google />} onPress={() => open('google')}>{failed === 'Google' ? 'Try Google again' : 'Continue with Google'}</Button>
           {/* Apple's rule: an iPhone app with Google sign-in must offer Apple too. Android doesn't show it. */}
           {Platform.OS !== 'android' && <Button kind="second" icon={<Apple />} busy={busy && !name && 'Signing in'} onPress={() => finish('apple')}><T c="ink">Continue with Apple</T></Button>}
         </View>

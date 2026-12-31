@@ -4,7 +4,7 @@ import { WHO } from '@/data/who';
 import type { ChartSex } from '@/state/types';
 import { addDays, addMonths, diffDays, type ISODate, parts, plural, yearsBetween } from './dates';
 
-export const digits = (s: string) => s.replace(/\D/g, '');
+const digits = (s: string) => s.replace(/\D/g, '');
 /** 10 digits, without +91. */
 export const localPhone = (s: string) => {
   const d = digits(s);
@@ -40,22 +40,25 @@ export function dobError(dob: ISODate, today: ISODate): string | null {
     ? `You need to be ${LIMITS.age.youngest} or older to use Femi9.` : null;
 }
 
+/** 23-12-2026 or 2026-12-23. She may write when her period came, and 8 digits would look like a phone number. */
+const DATE = /\b(?:(?:0?[1-9]|[12]\d|3[01])[-/.](?:0?[1-9]|1[0-2])[-/.](?:19|20)\d\d|(?:19|20)\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))\b/g;
 const HAS_PHONE = /(?:\+?\d[\s\-.]*){8,}/;
 const HAS_LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|in|org|net|co|io)\b)/i;
 export function commentError(text: string): string | null {
   const over = text.length - LIMITS.comment.max;
   if (over > 0) return `${plural(over, 'letter')} too many.`;
-  if (HAS_PHONE.test(text)) return 'Please take out the phone number. Links and numbers can’t be sent.';
+  if (HAS_PHONE.test(text.replace(DATE, 'date'))) return 'Please take out the phone number. Links and numbers can’t be sent.';
   if (HAS_LINK.test(text)) return 'Please take out the link. Links and numbers can’t be sent.';
   return null;
 }
 
 /**
  * Urgent words (PRD: severe pain, heavy bleeding, fainting, self-harm).
+ * "A faint line" is a home test, not fainting.
  * TODO(backend, medical): the server repeats this check, in Tamil and Hindi too.
  */
 export const isUrgent = (t: string) =>
-  /(severe|unbearable|terrible|very bad) (pain|headache)|heavy bleeding|bleeding (a lot|heavily)|faint|passed? out|chest pain|can.?t breathe|head hurts badly|see(ing)? spots|blurred vision|kill myself|suicid|hurt(ing)? myself|end my life|self.?harm/i.test(t);
+  /(severe|unbearable|terrible|very bad) (pain|headache)|heavy bleeding|bleeding (a lot|heavily)|faint(?!\s+(\w+\s+)?lines?\b)|passed? out|chest pain|can.?t breathe|head hurts badly|see(ing)? spots|blurred vision|kill myself|suicid|hurt(ing)? myself|end my life|self.?harm/i.test(t);
 export const isSelfHarm = (t: string) => /kill myself|suicid|hurt(ing)? myself|end my life|self.?harm/i.test(t);
 
 /** Due date on a scan report. */

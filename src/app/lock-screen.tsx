@@ -1,4 +1,6 @@
+import { Redirect } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import { FRAMES_ON } from '@/dev/frames';
 import { fmtFull, fmtTime } from '@/lib/dates';
 import { useNow, useToday } from '@/state/store';
 import { Fine, Logo, Pic, Press, Screen, T } from '@/ui';
@@ -9,8 +11,11 @@ const MESSAGES = [
   { text: 'You have a new reply', when: '2 h', href: '/community/chat/breakfast' },
 ];
 
-/** C26: how our messages look on her phone. A sample, for the team: the phone draws the real one. */
+/** C26: how our messages look on her phone. A sample, for the team: the phone draws the real one, and release builds don't have this page. */
 export default function LockScreen() {
+  return FRAMES_ON ? <Sample /> : <Redirect href="/" />;
+}
+function Sample() {
   const time = fmtTime(useNow()).split(' ')[0];
   const day = fmtFull(useToday());
   return (

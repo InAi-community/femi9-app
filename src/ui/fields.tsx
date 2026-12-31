@@ -16,19 +16,17 @@ const KEYBOARD = { text: 'default', tel: 'phone-pad', decimal: 'decimal-pad', nu
 interface FieldProps {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string; hint?: ReactNode; error?: ReactNode;
   mode?: keyof typeof KEYBOARD; maxLength?: number; onBlur?: () => void; autoComplete?: TextInputProps['autoComplete'];
-  /** A tall box for a few lines. */
-  area?: boolean;
 }
-export function Field({ label, value, onChange, placeholder, hint, error, mode = 'text', maxLength, onBlur, autoComplete = 'off', area }: FieldProps) {
+export function Field({ label, value, onChange, placeholder, hint, error, mode = 'text', maxLength, onBlur, autoComplete = 'off' }: FieldProps) {
   const [focus, setFocus] = useState(false);
   return (
     <View>
       <Label>{label}</Label>
       <TextInput
         value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={color.placeholder} keyboardType={KEYBOARD[mode]} maxLength={maxLength}
-        autoComplete={autoComplete} accessibilityLabel={label} multiline={area} textAlignVertical={area ? 'top' : 'center'} maxFontSizeMultiplier={1.4}
+        autoComplete={autoComplete} accessibilityLabel={label} textAlignVertical="center" maxFontSizeMultiplier={1.4}
         onFocus={() => setFocus(true)} onBlur={() => { setFocus(false); onBlur?.(); }}
-        style={[f.in, f.input, { fontFamily: font(500, scriptOf(value)) }, area && { height: 180, paddingVertical: 18, lineHeight: 25 }, focus && { boxShadow: shadow.focus }, !!error && { boxShadow: shadow.error }]}
+        style={[f.in, f.input, { fontFamily: font(500, scriptOf(value)) }, focus && { boxShadow: shadow.focus }, !!error && { boxShadow: shadow.error }]}
       />
       <Under error={error} hint={hint} />
     </View>
@@ -64,7 +62,7 @@ export function TimeField({ label, value, onChange, style }: { label: string; va
 }
 
 /** Shakes its content when `on` turns true. */
-export function Shake({ on, children, style }: { on: boolean; children: ReactNode; style?: StyleProp<ViewStyle> }) {
+function Shake({ on, children, style }: { on: boolean; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const x = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     if (!on) return;

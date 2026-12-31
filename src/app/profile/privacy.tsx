@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import { setSettings } from '@/state/actions';
 import { useApp } from '@/state/store';
-import { LockLine, RoundButton, Row, Rows, Screen, showToast, SwitchRow, Title, TopBar } from '@/ui';
+import { LockLine, openTab, RoundButton, Row, Rows, Screen, showToast, SwitchRow, Title, TopBar } from '@/ui';
 
 /** E26 and E30. */
 export default function Privacy() {
@@ -27,7 +27,7 @@ export default function Privacy() {
       </Rows>
       <Rows>
         <Row icon="down" title="Download my information" href="/profile/download" />
-        {!teen && <Row icon="chat" title="Delete my AI chats" href="/ask?sheet=delete-chats" />}
+        {!teen && <Row icon="chat" title="Delete my AI chats" onPress={() => openTab('/ask?sheet=delete-chats')} />}
         <Row icon="no" title="Withdraw consent" sub="Stop using my health logs" href="/profile/withdraw" />
         <Row icon="trash" danger title="Delete my account" href="/profile/delete" />
       </Rows>
