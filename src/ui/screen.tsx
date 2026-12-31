@@ -1,4 +1,4 @@
-import { router, type Href } from 'expo-router';
+import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { createContext, type ReactNode, type Ref, useContext, useEffect, useRef } from 'react';
 import { KeyboardAvoidingView, ScrollView, type ScrollViewInstance, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
@@ -6,7 +6,7 @@ import { PhoneBars } from '@/dev/phone-bars';
 import { useApp } from '@/state/store';
 import { color, paint } from '@/styles/tokens';
 import { Icon, type IconName, LookContext, RoundButton } from './basics';
-import { goUp, useSheet } from './nav';
+import { goUp, openTab, useSheet } from './nav';
 import { Rise } from './motion';
 import { Press } from './press';
 import { useKeyboardOpen, useRoom } from './room';
@@ -23,7 +23,7 @@ export function Tabs({ on }: { on: Tab }) {
   return (
     <View accessibilityRole="tablist" style={[s.tabs, { height: tabs }]}>
       {TABS.filter(([n]) => !(teen && n === 'Ask')).map(([n, icon, href]) => (
-        <Press key={n} accessibilityRole="tab" accessibilityLabel={n} accessibilityState={{ selected: n === on }} onPress={() => router.navigate(href as Href)} style={{ flex: 1, height: 48, alignItems: 'center', gap: 3 }}>
+        <Press key={n} accessibilityRole="tab" accessibilityLabel={n} accessibilityState={{ selected: n === on }} onPress={() => openTab(href)} style={{ flex: 1, height: 48, alignItems: 'center', gap: 3 }}>
           <Icon name={icon} size={24} c={n === on ? 'violetDeep' : 'ink2'} fill={n === on ? color.sky : 'none'} />
           <T v="tabLabel" w={n === on ? 700 : 500} c={n === on ? 'violetDeep' : 'ink2'} maxFontSizeMultiplier={1.15} numberOfLines={1}>{n}</T>
         </Press>

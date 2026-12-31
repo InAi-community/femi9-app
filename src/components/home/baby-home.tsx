@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { ageLabel, babyMonths, babyWeeks, vaccineList } from '@/lib/baby';
+import { ageLabel, babyMonths, babyWeeks, lastGrowth, vaccineList } from '@/lib/baby';
 import { fmtDayMonth, fmtFull, plural } from '@/lib/dates';
 import { LIMITS } from '@/data/limits';
 import { useBaby } from '@/state/selectors';
@@ -30,7 +30,7 @@ export function BabyHome() {
     );
   }
   const vaccine = vaccineList(baby, today).find((v) => !v.given);
-  const last = [...baby.growth].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const last = lastGrowth(baby);
   const grown = babyMonths(baby.dob, today) >= LIMITS.babyTrackingEndsMonths;
   const weeks = babyWeeks(baby.dob, today);
   const moodOn = text(answers['mood-check'], 'date');

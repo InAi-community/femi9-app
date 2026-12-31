@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { View } from 'react-native';
 import { TIPS } from '@/data/content';
 import { LIMITS } from '@/data/limits';
-import { nextLine, PHASE_NAME, ringKinds } from '@/lib/cycle';
+import { missedPeriods, nextLine, PHASE_NAME, ringKinds } from '@/lib/cycle';
 import { fmtRange, fmtShort, plural } from '@/lib/dates';
 import { useFirstLoad } from '@/lib/use-first-load';
 import { useAge, useCycle } from '@/state/selectors';
@@ -18,8 +18,7 @@ export function WellnessHome() {
   const ring = useMemo(() => ringKinds(c), [c]);
   const age = useAge();
   const asked = useApp((s) => 'suggest-menopause' in s.answers);
-  const missed = c.hasData && c.daysLate > 0 ? Math.floor(c.daysLate / c.length) + 1 : 0;
-  const hint = age >= LIMITS.menopauseHint.age && missed >= LIMITS.menopauseHint.missed && !asked;
+  const hint = age >= LIMITS.menopauseHint.age && missedPeriods(c) >= LIMITS.menopauseHint.missed && !asked;
   if (useFirstLoad()) return <HomeSkeleton />;
   const days = <DayArc today={c.today} mark={c.mark} />;
   const inDays = c.daysToNext === 1 ? 'tomorrow' : `in ${plural(c.daysToNext, 'day')}`;
