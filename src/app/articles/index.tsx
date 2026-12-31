@@ -17,7 +17,7 @@ export default function Articles() {
     <Screen tab="Home">
       <TopBar back="/home" />
       <Title sub="Short reads for where you are now.">For your stage</Title>
-      <View style={{ marginTop: -12, marginBottom: -9 }}><SideScroll gap={10}>{TOPICS.map((t) => <Pill key={t} on={t === topic} onPress={() => setTopic(t)}>{t}</Pill>)}</SideScroll></View>
+      <View style={{ marginTop: -12, marginBottom: -4 }}><SideScroll gap={10}>{TOPICS.map((t) => <Pill key={t} on={t === topic} onPress={() => setTopic(t)}>{t}</Pill>)}</SideScroll></View>
       <Rows>{list.map((a) => <Row key={a.id} title={a.title} sub={`${a.minutes} min read`} href={`/articles/${a.id}`} />)}</Rows>
     </Screen>
   );

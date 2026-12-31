@@ -1,6 +1,5 @@
-import { router, Stack, useIsFocused } from 'expo-router';
-import type { ReactNode } from 'react';
-import { type StyleProp, View, type ViewStyle } from 'react-native';
+import { router, Stack } from 'expo-router';
+import { View } from 'react-native';
 import { fmtWeekdayShort, type ISODate, parts } from '@/lib/dates';
 import { color, shadow } from '@/styles/tokens';
 import { glass, goUp, Icon, type IconName, Press, T } from '@/ui';
@@ -50,7 +49,3 @@ export const DayLead = ({ date }: { date: ISODate }) => (
   </View>
 );
 
-/** Tabs stay alive in the background. This keeps their sheets, and Android's back button, to the page she is on. */
-export const WhenFocused = ({ children }: { children: ReactNode }) => (useIsFocused() ? <>{children}</> : null);
-
-export const Group = ({ children, gap = 12, style }: { children: ReactNode; gap?: number; style?: StyleProp<ViewStyle> }) => <View style={[{ gap }, style]}>{children}</View>;

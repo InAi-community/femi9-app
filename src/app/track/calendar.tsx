@@ -27,7 +27,7 @@ export default function Calendar() {
   return (
     <Screen tab="Track">
       <TrackTabs on="Calendar" />
-      <View><MonthHead large={full} month={month} onChange={setMonth} /><MonthGrid month={month} today={c.today} mark={mark} onPick={pick} /></View>
+      <View style={full && { marginTop: -2 }}><MonthHead large={full} month={month} onChange={setMonth} /><MonthGrid month={month} today={c.today} mark={mark} onPick={pick} /></View>
       {c.showFertile
         ? <Key grid items={[[full ? { backgroundColor: '#F2C2BA', borderWidth: 1.5, borderColor: color.period } : 'period', 'Period'], [{ backgroundColor: color.fertile, borderWidth: 1.6, borderColor: color.amber, borderStyle: full ? 'dashed' : 'solid' }, 'Fertile, likely'], ['today', 'Today'], ['ovulation', 'Ovulation, likely']]} />
         : <Key wrap items={[['period', 'Period'], ['today', 'Today']]} />}
