@@ -3,9 +3,9 @@
 One React Native (Expo) codebase for Android and iPhone. The board has 211 drawings, each with a code (A1 to F33).
 
 ## The recipe
-1. Add the drawing to `src/dev/frames/<area>.ts`: title, `ref` (file name of the drawing), `path`, whose sample data (`who`), and optional `state` (changes to that data) and `ui` (starting values the page reads with `useFrameUi()`).
+1. Add the drawing to `src/dev/frames/<area>.ts`: title, `ref` (the drawing's name on the board), `path`, whose sample data (`who`), and optional `state` (changes to that data) and `ui` (starting values the page reads with `useFrameUi()`).
 2. Make the page in `src/app`. Use `@/ui` for every visible part, sample women from `dev/personas.ts`, and real logic from `lib/` and `state/selectors.ts`. Several drawings are often one page in different states: build one page, not one file per drawing.
-3. Compare: `npm run preview`, then `REF=<drawings> python3 scripts/compare.py C` (a letter, or codes). Look at `compare/sheet-1.png`: drawing left, app right. A difference under about 3 is a match; text that wraps differently is fine.
+3. Compare: `npm run preview`, then `python3 scripts/compare.py C` (a letter, or codes). The drawings are in `docs/drawings/`; the top of the script says what to install once. Look at `compare/sheet-1.png`: drawing left, app right. A difference under about 3 is a match; text that wraps differently is fine.
 4. `npm run typecheck`, `npm run lint`.
 
 `src/ui/index.ts` lists the parts. `docs/moonlight.css` has the drawn sizes of anything not there yet.

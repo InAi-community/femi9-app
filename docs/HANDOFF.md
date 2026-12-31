@@ -1,4 +1,6 @@
-# Developer handoff
+# Developer handoff: the technical side
+
+New here? Start with [START-HERE.md](START-HERE.md).
 
 One React Native app (Expo SDK 58, React Native 0.88, TypeScript, expo-router, zustand) for Android and iPhone. Every page of the Moonlight board works with sample data. There is no backend: everything a server must do is a function in `src/services` marked `TODO(backend)`.
 
@@ -66,7 +68,7 @@ One of each kind a day at most. No offers for the first 2 to 3 months. After 7 d
 The language page saves her choice and the fonts for all three scripts are in the app. The words are English only: no translations were supplied. Move the text in `src/data` and the pages into an i18n library (for example i18next) when they arrive.
 
 ## What each store needs
-Nothing here was run on a real phone or built as an installable file: this was made on a machine without Android Studio or a Mac. Both JavaScript bundles build, and pages were checked in the web preview at iPhone size. **First job: run it on one Android phone and one iPhone.**
+An installable Android test file is built by GitHub Actions (next section). The iPhone app has never been built or run: that needs a Mac or EAS. Pages were checked in the web preview at iPhone size, not on a set of real phones. **First job: go through [FLOW.md](FLOW.md) on one Android phone and one iPhone.**
 
 | | Android | iPhone |
 |---|---|---|
@@ -84,7 +86,7 @@ Both stores ask for a privacy policy link and a way to delete the account from o
 Phone differences already handled: safe areas, keyboard, Android's back button (closes a sheet first), date and time pickers, notification permission, Face ID text, Apple button hidden on Android.
 
 ## Trying it on an Android phone
-`.github/workflows/android-test-build.yml` builds an installable file after every push and puts it on the `test-build` release as `femi9-test.apk`. It has its own name and id (`in.femi9.app.test`), sample data, and an "All screens (test)" link on the first page. It is signed with the public debug key: never send it to a store. Before launch, delete the release and the workflow, or point it at your own signing.
+`.github/workflows/android-test-build.yml` builds an installable file after every push of code to `claude/project-thread-oh6b1s` (change `branches:` in it once the work is on `main`) and puts it on the `test-build` release as `femi9-test.apk`. It has its own name and id (`in.femi9.app.test`), sample data, and an "All screens (test)" link on the first page. It is signed with the public debug key: never send it to a store. Before launch, delete the release and the workflow, or point it at your own signing.
 
 ## Differences from the board
 - Font: the board and its style guide use **Anek** (Latin, Tamil, Devanagari), so the app does too.
