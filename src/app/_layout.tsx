@@ -14,6 +14,9 @@ import { showToast, type Toast, ToastHost } from '@/ui';
 import { PickerHost } from '@/ui/picker';
 import { SheetsContext } from '@/ui/screen';
 
+/** What she sees if a page breaks. */
+export { Crash as ErrorBoundary } from '@/components/errors/crash';
+
 const SHEETS = <GlobalSheets />;
 
 SplashScreen.preventAutoHideAsync().catch(() => { /* already gone */ });

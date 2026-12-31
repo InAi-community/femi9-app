@@ -11,7 +11,7 @@ export function Rows({ children, tight, style }: { children: ReactNode; tight?: 
   if (!rows.length) return null;
   return (
     <RowsBox style={style}>
-      {rows.map((row, i) => <View key={i} style={[r.cell, tight && { minHeight: 52, paddingVertical: 8 }, i > 0 && r.line]}>{row}</View>)}
+      {rows.map((row, i) => <View key={i} style={[r.cell, tight && { minHeight: 52, paddingVertical: 4 }, i > 0 && r.line]}>{row}</View>)}
     </RowsBox>
   );
 }

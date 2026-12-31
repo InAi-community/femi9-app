@@ -28,6 +28,10 @@ export const LIMITS = {
   correctedAgeUntilMonths: 24,
   babyTrackingEndsMonths: 36,
   postpartumMoodWeeks: [2, 6],
+  /** The mother's six week check-up shows on Home in these weeks after the birth. */
+  checkupWeeks: [5, 6],
+  /** From this age, this many missed periods in a row suggest Menopause Care. */
+  menopauseHint: { age: 40, missed: 2 },
   comment: { max: 500, followUps: 2 },
   askPerDay: 10,
   otp: { length: 6, tries: 3, resendSeconds: 24, expiresMinutes: 10, lockMinutes: 15 },

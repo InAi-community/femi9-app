@@ -11,7 +11,7 @@ import functools, http.server, json, os, subprocess, sys, tempfile, threading
 from PIL import Image, ImageChops, ImageStat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIST, REF, OUT = os.environ.get('DIST', os.path.join(ROOT, 'dist')), os.environ['REF'], os.path.join(ROOT, 'compare')
+DIST, REF, OUT = os.environ.get('DIST', os.path.join(ROOT, 'dist')), os.environ['REF'], os.environ.get('OUT', os.path.join(ROOT, 'compare'))
 SHOOT = r"""
 const { chromium } = require('playwright');
 const { url, want, out } = JSON.parse(process.argv[2]);

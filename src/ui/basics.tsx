@@ -50,13 +50,14 @@ const isIcon = (x: unknown): x is IconName => typeof x === 'string' && x in ICON
 
 export function Button({ children, kind = 'primary', href, onPress, icon, busy, off, style }: ButtonProps) {
   const text = kind === 'text' || kind === 'textDanger';
+  const low = useContext(LookContext) === 'sheet' && text;
   const filled = kind === 'primary' || kind === 'danger';
   const c: Tint = kind === 'textDanger' ? 'alert' : off ? 'ink2' : filled ? 'white' : 'violetDeep';
   return (
     <Press
       href={busy ? undefined : href} onPress={busy ? undefined : onPress} disabled={!!busy} scale={text || off ? 1 : 0.98}
       accessibilityState={{ disabled: !!off || !!busy, busy: !!busy }}
-      style={[text ? b.text : b.btn, !text && (off ? b.off : kind === 'primary' ? b.primary : kind === 'danger' ? b.danger : b.second), style]}
+      style={[text ? b.text : b.btn, !text && (off ? b.off : kind === 'primary' ? b.primary : kind === 'danger' ? b.danger : b.second), low && { marginBottom: -8 }, style]}
       pressedStyle={text ? { opacity: 0.6 } : off ? null : kind === 'primary' ? b.primaryPressed : kind === 'danger' ? { backgroundColor: color.alertDeep } : { backgroundColor: color.tint }}
     >
       {busy ? <ActivityIndicator color={filled ? '#fff' : color.violet} /> : isIcon(icon) ? <Icon name={icon} c={c} /> : icon}

@@ -69,7 +69,7 @@ export function Sheet({ title, sub, children, actions, firm, onClose, tall }: {
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} style={[{ marginHorizontal: -24 }, tall ? { flex: 1, marginTop: 20 } : { flexGrow: 0, flexShrink: 1, marginTop: 18 }]}
           contentContainerStyle={{ paddingHorizontal: 24, paddingVertical: 6, gap: tall ? 30 : 24 }}>{children}</ScrollView>
       )}
-      {actions != null && <View style={tall ? { paddingTop: 12, gap: 16 } : { gap: 12, marginTop: children != null ? 22 : 28 }}>{actions}</View>}
+      {actions != null && <View style={tall ? { paddingTop: 12, gap: 16 } : { gap: 12, marginTop: children != null ? 22 : 28 }}><LookContext.Provider value={tall ? '' : 'sheet'}>{actions}</LookContext.Provider></View>}
     </SheetFrame>
   );
 }

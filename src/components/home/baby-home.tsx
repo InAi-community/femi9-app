@@ -27,6 +27,9 @@ export function BabyHome() {
   const vaccine = vaccineList(baby, today).find((v) => !v.given);
   const last = [...baby.growth].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
   const grown = babyMonths(baby.dob, today) >= LIMITS.babyTrackingEndsMonths;
+  const weeks = babyWeeks(baby.dob, today);
+  const mood = (LIMITS.postpartumMoodWeeks as readonly number[]).includes(weeks);
+  const checkup = (LIMITS.checkupWeeks as readonly number[]).includes(weeks);
   return (
     <Screen tab="Home" under={<Moonglow />}>
       <Greeting />
@@ -37,6 +40,12 @@ export function BabyHome() {
       </View>
       {grown ? <Rows><Row title={`${baby.name} is 3`} sub="Choose what to follow next" href="/suggest/after-3" /></Rows>
         : vaccine && <Rows><Row title={vaccine.name} sub={vaccine.status === 'overdue' ? `Was due ${fmtDayMonth(vaccine.due)}` : `Due ${fmtFull(vaccine.due)}`} href="/baby/vaccines" /></Rows>}
+      {(mood || checkup) && (
+        <Rows>
+          {mood && <Row title="How are you feeling?" sub="Mood check, 3 short questions" href="/baby/mood" />}
+          {checkup && <Row title="Your six week check-up" sub="Good to book it now" href="/baby/checkup" />}
+        </Rows>
+      )}
       <Section title={`Log for ${baby.name}`}>
         <SideScroll>
           {([['sleep', 'Sleep'], ['feed', 'Feeding'], ['cry', 'Crying'], ['diaper', 'Diapers']] as const).map(([id, t]) => (

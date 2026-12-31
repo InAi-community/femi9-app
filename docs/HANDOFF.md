@@ -16,6 +16,24 @@ One React Native app (Expo SDK 58, React Native 0.88, TypeScript, expo-router, z
 | `src/services` | The only files that touch a server or the phone |
 | `src/dev` | Sample women and the 211 drawings. Not reachable in release builds |
 
+## What works and what is a stand-in
+| Works on the phone now | Stand-in until the backend |
+|---|---|
+| All pages, sheets, back button, and the under 18 rules | Google and Apple sign-in, SMS codes |
+| Cycle, fertile days, pregnancy week, growth, vaccine and menopause sums | Community posts, private replies, the AI chat (sample answers) |
+| Logging, history, insights, kick counter, contractions, wind-down | Push messages |
+| Her data kept on the phone, app lock with a PIN | Saving to a server, download and delete on the server |
+
+## How the screens were checked
+All 211 drawings were compared with the app in the web preview at iPhone size (390 by 844), side by side on contact sheets. Nothing was measured by hand screen by screen, and only the first screenful of long pages is compared. Known small differences:
+- Some titles and lines wrap at a different word. The board uses `text-wrap: balance`, which React Native doesn't have.
+- F8 (needed ticks missing) shows the page scrolled down to the ticks, as it really is. The board left out the list above them.
+- C18 (delete a log) opens over that day's page, where the Delete button is. The board shows it over History.
+- D17 shows the high reading in the row behind the sheet. The board still shows the older one.
+- D37 also lists vaccines already given.
+
+Not checked: other phone sizes, large text set on the phone, TalkBack and VoiceOver, Tamil and Hindi text.
+
 ## Connecting the backend, in order
 1. **Sign-in** (`services/auth.ts`): real Google (both phones) and Apple (iPhone), and SMS codes for under 18s and parents. In India, SMS needs DLT registration, which takes days: start it first. Mock codes: any 6 digits work, `000000` is wrong, `999999` is expired.
 2. **Saving her data**: see below.

@@ -63,4 +63,6 @@ export const STAGE_FRAMES: Frames = {
   D56: { title: 'Suggestion: she wants a baby', ref: 'suggest-planning', path: '/suggest/planning', who: 'priya' },
   D57: { title: 'Suggestion: baby turns 3', ref: 'suggest-after3', path: '/suggest/after-3', who: 'kavya', state: at('2029-05-20T09:41:00') },
   D58: { title: 'Suggestion: 40+ with changes', ref: 'suggest-meno', path: '/suggest/menopause', who: 'priya', state: { periods: [{ start: '2026-09-20', end: '2026-09-24' }] } },
+  D59: { title: 'Teen: insights', ref: 'teen-insights', path: '/track/insights', who: 'meera' },
+  D60: { title: 'Teen: profile', ref: 'teen-profile', path: '/profile', who: 'meera' },
 };

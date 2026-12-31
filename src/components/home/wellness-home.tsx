@@ -4,7 +4,8 @@ import { LIMITS } from '@/data/limits';
 import { nextLine, PHASE_NAME, ringKinds } from '@/lib/cycle';
 import { fmtRange, fmtShort, plural } from '@/lib/dates';
 import { useFirstLoad } from '@/lib/use-first-load';
-import { useCycle } from '@/state/selectors';
+import { useAge, useCycle } from '@/state/selectors';
+import { useApp } from '@/state/store';
 import { Button, CycleRing, DayArc, Key, Moonglow, RingWords, Row, Rows, Screen, T, useSheet } from '@/ui';
 import { HomeSkeleton } from '../loading';
 import { Big, CheckedIn, Greeting, StageArticles, TipCard } from './shared';
@@ -13,6 +14,10 @@ import { Big, CheckedIn, Greeting, StageArticles, TipCard } from './shared';
 export function WellnessHome() {
   const c = useCycle();
   const { open } = useSheet();
+  const age = useAge();
+  const asked = useApp((s) => 'suggest-menopause' in s.answers);
+  const missed = c.hasData && c.daysLate > 0 ? Math.floor(c.daysLate / c.length) + 1 : 0;
+  const hint = age >= LIMITS.menopauseHint.age && missed >= LIMITS.menopauseHint.missed && !asked;
   if (useFirstLoad()) return <HomeSkeleton />;
   const days = <DayArc today={c.today} mark={c.mark} />;
   const inDays = c.daysToNext === 1 ? 'tomorrow' : `in ${plural(c.daysToNext, 'day')}`;
@@ -38,7 +43,10 @@ export function WellnessHome() {
           <Button onPress={() => open('period-start')}>My period started</Button>
           <Button kind="second" onPress={() => open('pregnancy-test')}>I took a test</Button>
         </View>
-        <Rows><Row title="When to see a doctor" sub="Signs worth checking" href="/doctor" /></Rows>
+        <Rows>
+          {hint && <Row title="Your periods are changing" sub="Menopause Care may fit you better" href="/suggest/menopause" />}
+          <Row title="When to see a doctor" sub="Signs worth checking" href="/doctor" />
+        </Rows>
         <CheckedIn />
       </Screen>
     );

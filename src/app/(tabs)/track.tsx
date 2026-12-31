@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import { TrackTabs } from '@/components/daily/parts';
+import { StageTrack } from '@/components/stages/track';
 import { PHASE_DOCTOR, PHASE_NAME, nextLine, teenCountdown } from '@/lib/cycle';
 import { addDays, plural } from '@/lib/dates';
 import { hasLog, useCycle } from '@/state/selectors';
@@ -18,7 +19,7 @@ const LogRows = ({ log, teen }: { log?: DayLog; teen: boolean }) => (
 /** C12 and D7. */
 export default function Track() {
   const stage = useApp((s) => s.stage);
-  // JOIN(stages): pregnancy, motherhood and menopause have their own Track page in components/stages/tracks.
+  if (stage === 'pregnancy' || stage === 'motherhood' || stage === 'menopause') return <StageTrack stage={stage} />;
   return stage === 'teen' ? <TeenToday /> : <Today />;
 }
 
