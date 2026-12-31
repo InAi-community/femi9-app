@@ -25,3 +25,4 @@ Build by type, not one by one: lists of rows, one big answer (`Moment`), sheets,
 - Anything a server must do is a function in `src/services` with `TODO(backend)`. Open questions for Femi9 are `TODO(client)` or `TODO(legal)`; medical numbers live only in `data/limits.ts`.
 - Under 18s never see fertile days, ovulation, pregnancy tests, Ask, Shop or comments.
 - **Movement** lives in `ui/motion.tsx` and its times in `tokens.motion`. Use `Chosen` (a choice fades in), `Pop`, `Rise`, `Float`, `Steps` and `buzz()`. Wrap any other animation's time in `ms()`, so it is off when the phone asks for less motion. Nothing loops except loading and pictures that breathe.
+- `react-native-worklets` and `react-native-reanimated` are only used inside expo-router, but stay in `package.json` at the exact versions Expo names (`node_modules/expo/bundledNativeModules.json`). A newer one breaks the Android build.
