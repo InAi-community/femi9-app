@@ -6,6 +6,7 @@ import { saveAnswer } from '@/state/actions';
 import { useAge, useBaby, useCycle } from '@/state/selectors';
 import { update, useApp, useToday } from '@/state/store';
 import { LIMITS } from '@/data/limits';
+import { missedPeriods } from '@/lib/cycle';
 import { Button, resetTo } from '@/ui';
 
 /** D55 to D58, and what she sees when a doctor hasn't confirmed her pregnancy yet. */
@@ -27,7 +28,7 @@ export default function Suggest() {
   }
   const make = SUGGESTIONS[id];
   if (!make) return <Redirect href="/home" />;
-  const s = make({ name: profile.name, baby: baby?.name ?? 'Your baby', missed: c.hasData && c.daysLate > 0 ? Math.floor(c.daysLate / c.length) + 1 : 0 });
+  const s = make({ name: profile.name, baby: baby?.name ?? 'Your baby', missed: missedPeriods(c) });
   const no = () => { saveAnswer(`suggest-${id}`, today); resetTo('/home'); };
   return <MomentPage pic={s.pic} back="/home" title={s.title} text={s.text} foot={<><Button onPress={() => moveTo(s.to)}>{moveLabel(s)}</Button><Button kind="text" onPress={no}>Not now</Button></>} />;
 }

@@ -1,5 +1,6 @@
 import * as Clipboard from 'expo-clipboard';
 import { Platform, View } from 'react-native';
+import { LINKS } from '@/data/stages';
 import { shareLink } from '@/services/community';
 import { giveConsent } from '@/state/actions';
 import { shadow } from '@/styles/tokens';
@@ -30,15 +31,13 @@ function CommentConsent({ id }: { id: string }) {
   );
 }
 
-// TODO(client): the app store link.
-const LINK = 'https://femi9.in';
 function ShareSheet({ title }: { title: string }) {
   const { close } = useSheet();
-  const text = encodeURIComponent(`${title}\n${LINK}`);
+  const text = encodeURIComponent(`${title}\n${LINKS.app}`);
   const ways: [IconName, string, () => void][] = [
     ['chat', 'Messages', () => follow(`sms:${Platform.OS === 'ios' ? '&' : '?'}body=${text}`)],
     ['mail', 'Email', () => follow(`mailto:?subject=${encodeURIComponent(title)}&body=${text}`)],
-    ['copy', 'Copy link', () => { Clipboard.setStringAsync(LINK).then(() => showToast('Link copied'), () => showToast({ text: 'We couldn’t copy the link.', icon: 'alert' })); }],
+    ['copy', 'Copy link', () => { Clipboard.setStringAsync(LINKS.app).then(() => showToast('Link copied'), () => showToast({ text: 'We couldn’t copy the link.', icon: 'alert' })); }],
     ['share', 'More', () => { shareLink(title); }],
   ];
   return (

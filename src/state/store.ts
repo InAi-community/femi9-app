@@ -30,7 +30,9 @@ const dataOf = (s: AppState): AppState =>
 /** Load what was saved on this phone. */
 export async function hydrate() {
   const data = await storage.load();
-  useApp.setState({ ...EMPTY, ...data, loaded: true, demo: false, unlocked: false, loadedAt: Date.now() });
+  // Groups are filled in too, so a setting added in an update isn't missing from what an older version saved.
+  const whole = { ...EMPTY, ...data, profile: { ...EMPTY.profile, ...data.profile }, consent: { ...EMPTY.consent, ...data.consent }, settings: { ...EMPTY.settings, ...data.settings }, ask: { ...EMPTY.ask, ...data.ask } };
+  useApp.setState({ ...whole, loaded: true, demo: false, unlocked: false, loadedAt: Date.now() });
 }
 /** Show a sample woman's data (?frame=C1). It is never saved over the real data. */
 export function hydrateDemo(seed: AppState) {
@@ -74,6 +76,12 @@ export function useNow(everyMs = 30_000) {
   }, [everyMs]);
   return t;
 }
+/** Today's date. Checks the time as useNow does, but the page is only drawn again when the day changes. */
 export function useToday(): ISODate {
-  return toISO(useNow());
+  const [t, set] = useState(today);
+  useEffect(() => {
+    const id = setInterval(() => set(today()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  return t;
 }

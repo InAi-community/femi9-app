@@ -1,5 +1,6 @@
 import { Share } from 'react-native';
 import { POSTS, STORIES } from '@/data/content';
+import { LINKS } from '@/data/stages';
 import { pretend } from './mock';
 
 export const community = {
@@ -15,6 +16,5 @@ export const community = {
 
 /** The phone's own share sheet: post title and app link, nothing about her. */
 export async function shareLink(title: string): Promise<boolean> {
-  // TODO(client): app store links
-  try { await Share.share({ title, message: `${title}\nhttps://femi9.in` }); return true; } catch { return false; }
+  try { await Share.share({ title, message: `${title}\n${LINKS.app}` }); return true; } catch { return false; }
 }

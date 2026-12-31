@@ -7,6 +7,11 @@ type Params = Record<string, string | undefined>;
 
 /** Go back to `parent`, or put it in place of this page when she came another way (a link, a reminder). */
 export const goUp = (parent: string) => router.dismissTo(parent as Href);
+/**
+ * Go to one of the five tabs from anywhere. push and navigate would put a second copy of all the tabs on top
+ * when she is on a page above them, such as History.
+ */
+export const openTab = goUp;
 /** Start fresh at `href`: sign-in, sign-out, the end of the questions. Back can't return to what was before. */
 export function resetTo(href: string) {
   if (router.canDismiss()) router.dismissAll();

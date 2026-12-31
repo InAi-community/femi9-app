@@ -123,6 +123,12 @@ describe('forms', () => {
     expect(commentError('Thank you, that helped')).toBeNull();
     expect(isUrgent('I have heavy bleeding')).toBe(true);
     expect(isUrgent('Is it normal to feel tired?')).toBe(false);
+    for (const t of ['I feel faint', 'I fainted today', 'She is fainting']) expect(isUrgent(t)).toBe(true);
+    for (const t of ['My test has a faint line', 'What does a faint second line mean?']) expect(isUrgent(t)).toBe(false);
+  });
+  it('lets her write a date, but not a number dressed as one', () => {
+    for (const t of ['It came on 23-12-2026', 'It came on 2026-12-23', 'From 1/12/2026 to 05/12/2026']) expect(commentError(t)).toBeNull();
+    for (const t of ['98-76-543210', '9876-54-3210', '23-12-2026 98765 43210']) expect(commentError(t)).toMatch(/phone number/);
   });
 });
 

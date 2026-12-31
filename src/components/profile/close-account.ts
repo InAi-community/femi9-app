@@ -1,3 +1,4 @@
+import { device } from '@/services/device';
 import { get, wipe } from '@/state/store';
 import { resetTo } from '@/ui';
 
@@ -14,5 +15,6 @@ export async function finishClosing() {
   closing = false;
   if (get().demo) return;
   // TODO(backend): ask the server to delete everything, and tell her by email when it is done.
+  device.clearPdfs();
   await wipe();
 }

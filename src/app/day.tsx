@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { savedToast } from '@/components/sheets/after-save';
 import { SYMPTOMS_ALL, SYMPTOMS_TEEN } from '@/data/lists';
 import { diffDays, fmtFull, type ISODate } from '@/lib/dates';
-import { deleteLog, restoreLog, saveLog, startPeriod } from '@/state/actions';
+import { deleteLog, saveDay } from '@/state/actions';
 import { hasLog, useCycle } from '@/state/selectors';
-import { get, update, useApp } from '@/state/store';
+import { useApp } from '@/state/store';
 import type { DayLog } from '@/state/types';
 import { Button, Chips, Field, FlowPicker, MoodPicker, Screen, Section, Sheet, showToast, Title, TopBar, useFrameUi, useSheet } from '@/ui';
 
@@ -38,12 +38,9 @@ function DayForm({ date }: { date: ISODate }) {
 
   const save = () => {
     if (!hasLog(draft)) return showToast({ text: 'Pick at least one thing to save.', icon: 'alert' });
-    const was = get().periods;
-    saveLog(date, draft);
-    // Bleeding far from any period she told us about is a period we didn't know of.
-    if (draft.flow && draft.flow !== 'None' && !was.some((p) => Math.abs(diffDays(p.start, date)) <= 14)) startPeriod(date);
+    const undo = saveDay(date, draft);
     back();
-    savedToast({ text: 'Changes saved', undo: () => { restoreLog(date, before); update({ periods: was }); }, retry: save });
+    savedToast({ text: 'Changes saved', undo, retry: save });
   };
   const remove = () => { deleteLog(date); close(); back(); showToast({ text: 'Log deleted', icon: 'trash' }); };
 

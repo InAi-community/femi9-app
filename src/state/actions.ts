@@ -15,6 +15,16 @@ export function saveLog(date: ISODate, patch: DayLog) {
 export function deleteLog(date: ISODate) {
   update((s) => ({ logs: Object.fromEntries(Object.entries(s.logs).filter(([d]) => d !== date)) }));
 }
+/**
+ * Saves a day from Log today or a past day. Bleeding with no period near it is a period we didn't know of, so it starts one.
+ * Returns the way back, for Undo.
+ */
+export function saveDay(date: ISODate, log: DayLog) {
+  const { logs, periods } = get();
+  saveLog(date, log);
+  if (log.flow && log.flow !== 'None' && !periods.some((p) => Math.abs(diffDays(p.start, date)) < LIMITS.cycle.min)) startPeriod(date);
+  return () => { restoreLog(date, logs[date]); update({ periods }); };
+}
 export function restoreLog(date: ISODate, before: DayLog | undefined) {
   if (before) update((s) => ({ logs: { ...s.logs, [date]: before } }));
   else deleteLog(date);
@@ -23,6 +33,8 @@ export function restoreLog(date: ISODate, before: DayLog | undefined) {
 /* ---- periods ---- */
 export function startPeriod(start: ISODate) {
   update((s) => {
+    // Already there: keep it as it is, with the end she logged.
+    if (s.periods.some((p) => p.start === start)) return {};
     // The same period entered twice (within 10 days) moves the date, it doesn't add another.
     const others = s.periods.filter((p) => Math.abs(diffDays(p.start, start)) > 10);
     return { periods: sortPeriods([...others, { start }]) };
@@ -61,8 +73,9 @@ export function finishQuestions(stage: StageId) {
     const last = text(ids[stage][0]);
     if (last) {
       startPeriod(last);
+      // Only this period gets the usual end, and never over one she logged herself.
       const end = addDays(last, (num(ids[stage][1]) ?? LIMITS.period.default) - 1);
-      if (end < today()) endPeriod(end);
+      if (end < today()) update((x) => ({ periods: x.periods.map((p) => (p.start === last && !p.end ? { ...p, end } : p)) }));
     }
   }
   if (stage === 'pregnancy') {

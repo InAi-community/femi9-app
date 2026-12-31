@@ -3,7 +3,7 @@ import { createElement, useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
-import { makeISO, parts, toISO } from '@/lib/dates';
+import { makeISO, parts, toHM, toISO } from '@/lib/dates';
 import { paint } from '@/styles/tokens';
 import { Button } from './basics';
 
@@ -22,7 +22,7 @@ const toDate = (type: PickOptions['type'], v: string) => {
   if (type === 'date') { const { y, m, d } = parts(v); return new Date(y, m - 1, d); }
   const at = new Date(); const [h, m] = v.split(':').map(Number); at.setHours(h, m, 0, 0); return at;
 };
-const toText = (type: PickOptions['type'], d: Date) => type === 'date' ? toISO(d) : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+const toText = (type: PickOptions['type'], d: Date) => type === 'date' ? toISO(d) : toHM(d);
 
 const usePicker = create<{ open: PickOptions | null }>(() => ({ open: null }));
 

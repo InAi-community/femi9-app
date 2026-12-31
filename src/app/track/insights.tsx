@@ -3,7 +3,8 @@ import { View } from 'react-native';
 import { TrackTabs } from '@/components/daily/parts';
 import { pillsOf, whenItHappens } from '@/components/daily/patterns';
 import { LIMITS } from '@/data/limits';
-import { fmtDayMonth, fmtShort, plural } from '@/lib/dates';
+import { sortPeriods } from '@/lib/cycle';
+import { diffDays, fmtDayMonth, fmtShort, plural } from '@/lib/dates';
 import { toggleHiddenCycle } from '@/state/actions';
 import { topSymptoms, useCycle } from '@/state/selectors';
 import { useApp } from '@/state/store';
@@ -51,7 +52,7 @@ export default function Insights() {
         <Title apart sub="Dates can move around at your age. That’s common." style={{ marginTop: 4 }}>{`Your last ${recent.length} periods`}</Title>
         <View style={{ flexDirection: 'row', gap: 44 }}><Stat value={`${c.shortest} to ${c.longest}`}>days between periods</Stat><Stat value={plural(c.periodLength, 'day')}>average period</Stat></View>
         <Section title="Your periods">
-          <Rows>{recent.map((p) => <Row key={p.start} title={fmtDayMonth(p.start)} value={p.end ? plural(c.cycles.find((x) => x.start === p.start)?.periodLength ?? c.periodLength, 'day') : 'Now'} />)}</Rows>
+          <Rows>{recent.map((p) => <Row key={p.start} title={fmtDayMonth(p.start)} value={p.start === c.start && c.onPeriod ? 'Now' : p.end ? plural(diffDays(p.start, p.end) + 1, 'day') : undefined} />)}</Rows>
         </Section>
         {often}
       </Screen>
@@ -68,7 +69,7 @@ export default function Insights() {
             {shown.map((x) => (
               <View key={x.start} accessible accessibilityLabel={`From ${fmtDayMonth(x.start)}, ${x.length} days, period ${x.periodLength} days`} style={{ gap: 8 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><T v="small" c="ink3">{`From ${fmtShort(x.start)}`}</T><T v="small" w={600}>{plural(x.length, 'day')}</T></View>
-                <View style={{ flexDirection: 'row', gap: x.length > 40 ? 2 : 4 }}>{pillsOf(x, c.showFertile, LIMITS).map((k, i) => <View key={i} style={[{ flex: 1, height: 20, borderRadius: 5 }, PILL[k]]} />)}</View>
+                <View style={{ flexDirection: 'row', gap: x.length > 40 ? 2 : 4 }}>{pillsOf(x, c.showFertile).map((k, i) => <View key={i} style={[{ flex: 1, height: 20, borderRadius: 5 }, PILL[k]]} />)}</View>
               </View>
             ))}
           </View>
@@ -90,7 +91,7 @@ function HideSheet() {
   const periods = useApp((s) => s.periods);
   const { close } = useSheet();
   const [pick, setPick] = useState<string | null>(useFrameUi()('cycle', null));
-  const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));
+  const sorted = sortPeriods(periods);
   const hidden = sorted.flatMap((p, i) => (p.hidden && sorted[i + 1] ? [{ start: p.start, hidden: true }] : []));
   const list = [...c.cycles.slice(0, 3).map((x) => ({ start: x.start, hidden: false, length: x.length })), ...hidden.map((h) => ({ ...h, length: 0 }))];
   const back = list.find((x) => x.start === pick)?.hidden;

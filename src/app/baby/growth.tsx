@@ -4,6 +4,7 @@ import { insideRange, type MeasureName, MEASURES } from '@/components/stages/bab
 import { GrowthChart } from '@/components/stages/growth-chart';
 import { NoBaby } from '@/components/stages/no-baby';
 import { MomentPage } from '@/components/stages/parts';
+import { lastGrowth } from '@/lib/baby';
 import { fmtDayMonth } from '@/lib/dates';
 import { useBaby } from '@/state/selectors';
 import { color } from '@/styles/tokens';
@@ -17,7 +18,7 @@ export default function Growth() {
   const foot = <Button icon="plus" href="/baby/growth-add">Add growth entry</Button>;
   if (!baby.growth.length) return <MomentPage pic="v-stages-5" back="/home" title={`Start ${baby.name}’s curve`} text="Add a weight or length from the last visit." foot={foot} />;
   const [key, unit] = MEASURES[name];
-  const last = baby.growth.filter((g) => g[key] != null).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const last = lastGrowth(baby, key);
   return (
     <Screen foot={foot}>
       <TopBar back="/home" />

@@ -25,13 +25,13 @@ export function useCode(phone: string, onOk: () => void, onLocked: () => void) {
       setBusy(true);
       try {
         const r = await auth.verifyCode(phone, code);
+        setBusy(false);
         if (r.ok) return onOk();
         if (r.reason === 'locked') return onLocked();
         setExpired(r.reason === 'expired');
         setError(r.reason === 'expired' ? `This code has expired. Codes last ${LIMITS.otp.expiresMinutes} minutes.`
           : `That code doesn’t match. You have ${plural(r.triesLeft, 'try', 'tries')} left.`);
-      } catch { setError('You’re offline. Connect and try again.'); }
-      setBusy(false);
+      } catch { setError('You’re offline. Connect and try again.'); setBusy(false); }
     },
     async resend() {
       setCode(''); setError(null); setExpired(false); setWait(LIMITS.otp.resendSeconds);

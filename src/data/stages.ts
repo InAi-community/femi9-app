@@ -12,4 +12,4 @@ export const STAGES: Record<StageId, { name: string; hint: string; image: string
 export const ADULT_STAGES: StageId[] = ['wellness', 'planning', 'pregnancy', 'motherhood', 'menopause'];
 
 /** TODO(client): the exact shop and diaper size links. */
-export const LINKS = { femi9: 'https://femi9.in', lumi9: 'https://lumi9.com', diaperSize: 'https://lumi9.com' };
+export const LINKS = { /** Sent with a shared post. TODO(client): the app store link. */ app: 'https://femi9.in', femi9: 'https://femi9.in', lumi9: 'https://lumi9.com', diaperSize: 'https://lumi9.com' };

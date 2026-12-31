@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Field, Note, Screen, Title, TopBar } from '@/ui';
+import { Button, Field, Note, Screen, showToast, Title, TopBar } from '@/ui';
 import { formatPhone, localPhone, parentPhoneError } from '@/lib/validate';
 import { auth } from '@/services/auth';
 import { setProfile } from '@/state/actions';
@@ -24,7 +24,8 @@ export default function TeenParent() {
       await auth.sendCode(phone);
       setProfile({ parentName: name.trim(), parentPhone: localPhone(phone) });
       router.push('/teen/parent-code');
-    } catch { setBusy(false); }
+    } catch { showToast({ text: 'You’re offline. Connect and try again.', icon: 'wifi' }); }
+    setBusy(false);
   };
   return (
     <Screen foot={<Button off={!ready} busy={busy && 'Sending'} onPress={send}>I agree, send the code</Button>}>

@@ -3,10 +3,10 @@
  * TODO(content, medical): Femi9's doctor confirms. Only the papaya and the week 22 picture exist,
  * so other weeks reuse the baby picture until the 40 week images arrive.
  */
-export interface WeekSize { like: string; cm: number; grams: number; image?: string }
+interface WeekSize { like: string; cm: number; grams: number; image?: string }
 const w = (like: string, cm: number, grams: number, image?: string): WeekSize => ({ like, cm, grams, image });
 
-export const WEEKS: Record<number, WeekSize> = {
+const WEEKS: Record<number, WeekSize> = {
   4: w('a poppy seed', 0.1, 1), 5: w('a sesame seed', 0.2, 1), 6: w('a lentil', 0.5, 1), 7: w('a blueberry', 1, 1),
   8: w('a kidney bean', 1.6, 1), 9: w('a grape', 2.3, 2), 10: w('a date', 3.1, 4), 11: w('a fig', 4.1, 7),
   12: w('a lime', 5.4, 14), 13: w('a pea pod', 7.4, 23), 14: w('a lemon', 8.7, 43), 15: w('an apple', 10.1, 70),

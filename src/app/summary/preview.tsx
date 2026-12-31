@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { buildSummary, saveSummary, summaryHtml } from '@/components/daily/summary';
+import { buildSummary, summaryHtml } from '@/components/daily/summary';
 import { device } from '@/services/device';
 import { useCycle } from '@/state/selectors';
 import { useApp } from '@/state/store';
@@ -22,7 +22,7 @@ export default function SummaryPreview() {
   };
   const small = { fontSize: 13.5, lineHeight: 19 };
   return (
-    <Screen foot={<><Button icon="share" busy={busy && 'One moment'} onPress={() => run(() => device.sharePdf(summaryHtml(d)))}>Share</Button><Button kind="text" onPress={() => run(() => saveSummary(summaryHtml(d)))}>Save on my phone</Button></>}>
+    <Screen foot={<><Button icon="share" busy={busy && 'One moment'} onPress={() => run(() => device.sharePdf(summaryHtml(d)))}>Share</Button><Button kind="text" onPress={() => run(() => device.savePdf(summaryHtml(d), 'Femi9 activity summary'))}>Save on my phone</Button></>}>
       <TopBar back="/summary" />
       <Title>Your summary is ready</Title>
       <View style={{ backgroundColor: '#fff', borderRadius: 12, boxShadow: `0px 20px 40px -18px rgba(74,44,140,0.5), 0px 0px 0px 1px ${color.sky}`, paddingVertical: 24, paddingHorizontal: 22 }}>

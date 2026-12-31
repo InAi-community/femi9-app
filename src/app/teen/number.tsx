@@ -21,7 +21,9 @@ export default function TeenNumber() {
       await auth.sendCode(phone);
       setProfile({ phone: localPhone(phone) });
       router.push('/teen/code');
-    } catch { setError('You’re offline. Connect and try again.'); setBusy(false); }
+    } catch { setError('You’re offline. Connect and try again.'); }
+    // The page stays under the next one, so Back must find the button ready.
+    setBusy(false);
   };
   return (
     <Screen foot={<Button off={!!phoneError(phone)} busy={busy && 'Sending'} onPress={send}>Send code</Button>}>

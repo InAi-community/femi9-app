@@ -5,7 +5,7 @@ import { color, paint } from '@/styles/tokens';
 import { buzz, Icon, type ImageName, Pic, Pop, Press, T } from '@/ui';
 
 /** A glass bubble with a stage's picture. */
-export function Lens({ image, on, size = 104 }: { image: ImageName; on?: boolean; size?: number }) {
+function Lens({ image, on, size = 104 }: { image: ImageName; on?: boolean; size?: number }) {
   const pic = Math.round(size * 0.76);
   const lift = '0px 16px 28px -14px rgba(74,44,140,0.42), inset 0px -8px 18px rgba(160,130,230,0.22)';
   return (
