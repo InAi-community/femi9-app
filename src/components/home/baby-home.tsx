@@ -3,16 +3,21 @@ import { ageLabel, babyMonths, babyWeeks, vaccineList } from '@/lib/baby';
 import { fmtDayMonth, fmtFull, plural } from '@/lib/dates';
 import { LIMITS } from '@/data/limits';
 import { useBaby } from '@/state/selectors';
-import { useToday } from '@/state/store';
+import { useApp, useToday } from '@/state/store';
+import type { Answer } from '@/state/types';
 import { Button, Lead, Moonglow, Press, Row, Rows, Screen, Section, T, useSheet } from '@/ui';
 import { shadow } from '@/styles/tokens';
 import { BabyBubble, Big, Greeting, SideScroll } from './shared';
+
+/** One field of a saved answer, or ''. */
+const text = (a: Answer | undefined, key: string) => (a && typeof a === 'object' && !Array.isArray(a) ? a[key] ?? '' : '');
 
 /** D27 */
 export function BabyHome() {
   const baby = useBaby();
   const today = useToday();
   const { open } = useSheet();
+  const answers = useApp((s) => s.answers);
   if (!baby) {
     return (
       <Screen tab="Home" under={<Moonglow />}>
@@ -28,8 +33,9 @@ export function BabyHome() {
   const last = [...baby.growth].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
   const grown = babyMonths(baby.dob, today) >= LIMITS.babyTrackingEndsMonths;
   const weeks = babyWeeks(baby.dob, today);
-  const mood = (LIMITS.postpartumMoodWeeks as readonly number[]).includes(weeks);
-  const checkup = (LIMITS.checkupWeeks as readonly number[]).includes(weeks);
+  const moodOn = text(answers['mood-check'], 'date');
+  const mood = (LIMITS.postpartumMoodWeeks as readonly number[]).includes(weeks) && !(moodOn && babyWeeks(baby.dob, moodOn) === weeks);
+  const checkup = (LIMITS.checkupWeeks as readonly number[]).includes(weeks) && !text(answers['mum-checkup'], 'done') && text(answers['mum-checkup'], 'remind') <= today;
   return (
     <Screen tab="Home" under={<Moonglow />}>
       <Greeting />

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { LIMITS } from '@/data/limits';
 import { TIPS } from '@/data/content';
 import { READY_ITEMS } from '@/data/lists';
@@ -15,6 +16,7 @@ export function TeenHome() {
   const age = useAge();
   const asked = useApp((s) => 'suggest-adult' in s.answers);
   const grown = age >= LIMITS.age.adult && !asked && <Rows><Row title="You’re 18 now" sub="See what changes" href="/suggest/adult" /></Rows>;
+  const ring = useMemo(() => ringKinds(c, true), [c]);
   const ready = useApp((s) => s.ready);
   const { open } = useSheet();
   const t = teenCountdown(c);
@@ -22,7 +24,7 @@ export function TeenHome() {
     return (
       <Screen look="hm" tab="Home" under={<Moonglow />}>
         <Greeting /><DayArc today={c.today} mark={c.mark} />
-        <CycleRing kinds={ringKinds(c, true)} day={c.day} label={`Period day ${c.day}`}><RingWords top="Period day" big={c.day} strong="You’re doing fine" /></CycleRing>
+        <CycleRing kinds={ring} day={c.day} label={`Period day ${c.day}`}><RingWords top="Period day" big={c.day} strong="You’re doing fine" /></CycleRing>
         <Key items={[['period', 'Period'], ['today', 'Today']]} />
         <Button onPress={() => open('period-end')}>My period ended</Button>
         <TipCard tip={TIPS.period} />
@@ -38,7 +40,7 @@ export function TeenHome() {
     <Screen look="hm" tab="Home" under={<Moonglow />}>
       <Greeting /><DayArc today={c.today} mark={c.mark} />
       {c.hasData ? <>
-        <CycleRing kinds={ringKinds(c, true)} day={c.day} label={`Today is day ${c.day}. The next period may start between ${t.long}`}>
+        <CycleRing kinds={ring} day={c.day} label={`Today is day ${c.day}. The next period may start between ${t.long}`}>
           <RingWords top="Your period may start" big={late ? 'any day' : t.from === t.to ? t.to : `${t.from} to ${t.to}`} bigStyle={{ fontSize: late ? 44 : 60, lineHeight: 62, letterSpacing: -1.8, marginTop: 8, marginBottom: 6 }}
             strong={late ? 'It’s okay if it’s late' : `${t.to === 1 ? 'day' : 'days'} from now`} />
         </CycleRing>

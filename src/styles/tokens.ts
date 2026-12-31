@@ -34,7 +34,7 @@ export const type = {
 
 export const space = { edge: 24, section: 32, home: 14, card: 22, tap: 44, mainButtonFromBottom: 128 } as const;
 export const radius = { button: 28, card: 28, sheet: 36, choice: 24, field: 20 } as const;
-export const motion = { press: 120, page: 300, tab: 150, sheetIn: 300, sheetOut: 250, choice: 150, ring: 800, loading: 1400, shake: 350, toastIn: 200, toastStay: 4000, rise: 450, float: 7000 } as const;
+export const motion = { press: 120, page: 300, tab: 150, sheetIn: 300, sheetOut: 250, choice: 150, ring: 800, loading: 1400, shake: 350, toastIn: 200, rise: 450, float: 7000 } as const;
 /** Day row geometry. */
 export const dayRow = { pitch: 64, radius: 640 } as const;
 

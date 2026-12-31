@@ -43,15 +43,15 @@ export function toggleMany(list: string[], label: string, none?: string) {
   return label === none ? [label] : [...list.filter((x) => x !== none), label];
 }
 
-/** Picker with one always on. `strong` fills the chosen one with violet. `top` is the slimmer one under a tab title. */
-export function Segments({ options, value, onChange, strong, top }: { options: readonly string[]; value: string; onChange: (v: string) => void; strong?: boolean; top?: boolean }) {
+/** Picker with one always on. `strong` fills the chosen one with violet. */
+export function Segments({ options, value, onChange, strong }: { options: readonly string[]; value: string; onChange: (v: string) => void; strong?: boolean }) {
   const at = options.indexOf(value);
   const [width, setWidth] = useState(0);
   const x = useState(() => new Animated.Value(at))[0];
   useEffect(() => { Animated.timing(x, { toValue: at, duration: ms(motion.press * 2), easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(); }, [at, x]);
   const slot = (width - 8) / options.length;
   return (
-    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[c.seg, top && { height: 54, borderRadius: 27 }]}>
+    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={c.seg}>
       {/* The white pill slides under the words. */}
       {width > 0 && at >= 0 && <Animated.View style={[c.segOn, { position: 'absolute', left: 4, top: 4, bottom: 4, width: slot, borderRadius: 22, transform: [{ translateX: Animated.multiply(x, slot) }] }, strong && { backgroundColor: color.violet }]} />}
       {options.map((o) => {

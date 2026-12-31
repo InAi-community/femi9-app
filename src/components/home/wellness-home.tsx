@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { View } from 'react-native';
 import { TIPS } from '@/data/content';
 import { LIMITS } from '@/data/limits';
@@ -14,6 +15,7 @@ import { Big, CheckedIn, Greeting, StageArticles, TipCard } from './shared';
 export function WellnessHome() {
   const c = useCycle();
   const { open } = useSheet();
+  const ring = useMemo(() => ringKinds(c), [c]);
   const age = useAge();
   const asked = useApp((s) => 'suggest-menopause' in s.answers);
   const missed = c.hasData && c.daysLate > 0 ? Math.floor(c.daysLate / c.length) + 1 : 0;
@@ -56,7 +58,7 @@ export function WellnessHome() {
     return (
       <Screen look="hm" tab="Home" under={<Moonglow />}>
         <Greeting />{days}
-        <CycleRing kinds={ringKinds(c)} day={c.day} label={`Period day ${c.day} of about ${c.periodLength}`}>
+        <CycleRing kinds={ring} day={c.day} label={`Period day ${c.day} of about ${c.periodLength}`}>
           <RingWords top="Period day" big={c.day} strong="Take it slow today" line={left > 0 ? `Usually ${plural(left, 'day')} left` : 'It usually ends around now'} />
         </CycleRing>
         <PhaseKey fertile={c.showFertile} />
@@ -73,7 +75,7 @@ export function WellnessHome() {
   return (
     <Screen look="hm" tab="Home" under={<Moonglow />}>
       <Greeting />{days}
-      <CycleRing kinds={ringKinds(c)} day={c.day} label={`${c.length} day cycle, today is day ${c.day}`}><RingWords top="Day" big={c.day} strong={name} line={line} /></CycleRing>
+      <CycleRing kinds={ring} day={c.day} label={`${c.length} day cycle, today is day ${c.day}`}><RingWords top="Day" big={c.day} strong={name} line={line} /></CycleRing>
       <PhaseKey fertile={c.showFertile} />
       <Button icon="plus" onPress={() => open('log')}>Log today</Button>
       <TipCard tip={TIPS.iron} />

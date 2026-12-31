@@ -168,16 +168,16 @@ export const Bullets = ({ items }: { items: readonly string[] }) => (
   ))}</View>
 );
 /** Message at the top of a page. It stays until the problem is fixed. */
-export function Banner({ children, icon = 'wifi', warn, action, onAction, href, top }: {
-  children: ReactNode; icon?: IconName; warn?: boolean; action?: string; onAction?: () => void; href?: string; top?: boolean;
+export function Banner({ children, icon = 'wifi', warn, action, onAction }: {
+  children: ReactNode; icon?: IconName; warn?: boolean; action?: string; onAction?: () => void;
 }) {
   return (
     <View accessibilityLiveRegion="polite" style={[{
-      flexDirection: 'row', alignItems: top ? 'flex-start' : 'center', gap: 12, borderRadius: 20, backgroundColor: '#fff', boxShadow: shadow.hairline, paddingVertical: 12, paddingHorizontal: 16,
+      flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 20, backgroundColor: '#fff', boxShadow: shadow.hairline, paddingVertical: 12, paddingHorizontal: 16,
     }, warn && { backgroundColor: '#FFF8F6', boxShadow: `0px 0px 0px 1.5px ${color.period}` }]}>
       <Icon name={icon} c={warn ? 'period' : 'violet'} />
       <T style={{ fontSize: 15, lineHeight: 20, flex: 1 }}>{children}</T>
-      {action && <TextLink href={href} onPress={onAction}>{action}</TextLink>}
+      {action && <TextLink onPress={onAction}>{action}</TextLink>}
     </View>
   );
 }
