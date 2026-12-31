@@ -1,0 +1,42 @@
+# Builds an Android file that installs straight on a phone, and puts it on the "test-build" release.
+# For trying the app only: signed with the public debug key, so it can never go to the Play Store.
+name: Android test build
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-oh6b1s]
+    paths: ['src/**', 'assets/**', 'app.json', 'package-lock.json', '.github/workflows/android-test-build.yml']
+permissions:
+  contents: write
+concurrency:
+  group: android-test-build
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - run: npm ci
+      # Its own name and id, so it sits beside the real app later.
+      - run: |
+          jq '.expo.name = "Femi9 test" | .expo.android.package = "in.femi9.app.test" | .expo.android.versionCode = (env.GITHUB_RUN_NUMBER | tonumber)' app.json > app.tmp && mv app.tmp app.json
+          npx expo prebuild --platform android --no-install
+      - name: Build
+        working-directory: android
+        env: { EXPO_PUBLIC_FRAMES: '1', EXPO_PUBLIC_TEST_BUILD: '1' }
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk femi9-test.apk
+          ls -lh femi9-test.apk
+          gh release view test-build > /dev/null 2>&1 || gh release create test-build --prerelease --target "$GITHUB_SHA" --title "Femi9 test build" --notes "For trying the app on an Android phone. Sample data only."
+          gh release upload test-build femi9-test.apk --clobber
+          gh release edit test-build --notes "For trying the app on an Android phone. Sample data only. Build $GITHUB_RUN_NUMBER, from $GITHUB_SHA."
