@@ -1,0 +1,25 @@
+/** Every picture in the app. Metro needs each one written out. */
+export const IMAGES = {
+  'baby-22': require('../../assets/img/baby-22.webp'),
+  'belly-fade': require('../../assets/img/belly-fade.webp'),
+  'food': require('../../assets/img/food.webp'),
+  'food-card': require('../../assets/img/food-card.webp'),
+  'menopause-fade': require('../../assets/img/menopause-fade.webp'),
+  'moods-1': require('../../assets/img/moods-1.webp'),
+  'moods-2': require('../../assets/img/moods-2.webp'),
+  'moods-3': require('../../assets/img/moods-3.webp'),
+  'moods-4': require('../../assets/img/moods-4.webp'),
+  'moods-5': require('../../assets/img/moods-5.webp'),
+  'papaya': require('../../assets/img/papaya.webp'),
+  'v-moon': require('../../assets/img/v-moon.webp'),
+  'v-orb': require('../../assets/img/v-orb.webp'),
+  'v-stages-1': require('../../assets/img/v-stages-1.webp'),
+  'v-stages-2': require('../../assets/img/v-stages-2.webp'),
+  'v-stages-3': require('../../assets/img/v-stages-3.webp'),
+  'v-stages-4': require('../../assets/img/v-stages-4.webp'),
+  'v-stages-5': require('../../assets/img/v-stages-5.webp'),
+  'v-stages-6': require('../../assets/img/v-stages-6.webp'),
+  'v-welcome': require('../../assets/img/v-welcome.webp'),
+  'welcome-fade': require('../../assets/img/welcome-fade.webp'),
+} as const;
+export type ImageName = keyof typeof IMAGES;

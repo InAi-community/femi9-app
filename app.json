@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Femi9",
+    "slug": "femi9-app",
+    "version": "0.1.0",
+    "scheme": "femi9",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#F9F6FE",
+    "ios": {
+      "bundleIdentifier": "in.femi9.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Unlock Femi9 with Face ID.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "in.femi9.app",
+      "allowBackup": false,
+      "adaptiveIcon": { "foregroundImage": "./assets/icon-android.png", "backgroundColor": "#EBE0FC" },
+      "blockedPermissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"]
+    },
+    "web": { "output": "single", "bundler": "metro" },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      ["expo-local-authentication", { "faceIDPermission": "Unlock Femi9 with Face ID." }],
+      ["expo-notifications", { "color": "#6A48B8" }],
+      ["expo-splash-screen", { "backgroundColor": "#CFBDF6", "image": "./assets/splash.png", "imageWidth": 110 }],
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}
