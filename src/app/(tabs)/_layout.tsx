@@ -7,7 +7,12 @@ import { Tabs } from 'expo-router';
 export default function TabsLayout() {
   return (
     <Tabs backBehavior="initialRoute" tabBar={() => null} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'transparent' } }}>
+      {/* Every tab must be named here: one that is left out opens Home instead. */}
       <Tabs.Screen name="home" />
+      <Tabs.Screen name="track" />
+      <Tabs.Screen name="community" />
+      <Tabs.Screen name="ask" />
+      <Tabs.Screen name="profile" />
     </Tabs>
   );
 }
