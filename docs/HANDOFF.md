@@ -30,10 +30,14 @@ One React Native app (Expo SDK 58, React Native 0.88, TypeScript, expo-router, z
 Before launch: AsyncStorage is **not encrypted**. Move the on-phone copy to an encrypted store (for example MMKV with a key in expo-secure-store). The server must be in India and encrypted, because the consent page says so.
 
 ## Lock screen texts
-A push only ever says one of these. Never the words period, pregnancy or any symptom.
-- "You have a new update"
-- "Your daily tip is ready"
-- "You have a reply"
+From the PRD. A push only ever says one of these. Never the words period, pad, pregnancy or any symptom.
+| Kind | Says | Opens |
+|---|---|---|
+| Daily tip, at the time she picks | "Your daily tip is ready" | Home |
+| Tracker reminder | "You have a new update" | Track |
+| Community or offer (adults who opted in) | "New post from FL9" or "You have a new reply" | Community |
+
+One of each kind a day at most. No offers for the first 2 to 3 months. After 7 days away, one gentle reminder and then nothing until she returns.
 
 ## Tamil and Hindi
 The language page saves her choice and the fonts for all three scripts are in the app. The words are English only: no translations were supplied. Move the text in `src/data` and the pages into an i18n library (for example i18next) when they arrive.
