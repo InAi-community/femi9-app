@@ -1,0 +1,64 @@
+# Developer handoff
+
+One React Native app (Expo SDK 58, React Native 0.88, TypeScript, expo-router, zustand) for Android and iPhone. Every page of the Moonlight board works with sample data. There is no backend: everything a server must do is a function in `src/services` marked `TODO(backend)`.
+
+`grep -rn "TODO(" src` lists every open point: `backend`, `client` (Femi9 decides), `medical` (Femi9's doctors), `legal`.
+
+## Where things are
+| Folder | What |
+|---|---|
+| `src/app` | Pages. The file path is the address. `_layout.tsx` holds the rules for who may see what. |
+| `src/ui` | The Moonlight parts: buttons, rows, fields, sheets, calendar, cycle ring, tab bar |
+| `src/components` | Bigger pieces used by pages: Homes, sheets, questions |
+| `src/lib` | Date, cycle, pregnancy, baby, menopause and form logic. No React. Tested in `tests/` |
+| `src/data` | Words, questions, vaccines, WHO growth tables. **All medical and legal numbers are in `limits.ts`** |
+| `src/state` | `types.ts` is the shape of her data, `actions.ts` every change to it, `store.ts` saving |
+| `src/services` | The only files that touch a server or the phone |
+| `src/dev` | Sample women and the 211 drawings. Not reachable in release builds |
+
+## Connecting the backend, in order
+1. **Sign-in** (`services/auth.ts`): real Google (both phones) and Apple (iPhone), and SMS codes for under 18s and parents. In India, SMS needs DLT registration, which takes days: start it first. Mock codes: any 6 digits work, `000000` is wrong, `999999` is expired.
+2. **Saving her data**: see below.
+3. **Consent**: save what she agreed to, which version of the text, and when. The three places are marked in `app/consent.tsx`, `app/teen/parent-code.tsx` and Profile > Privacy.
+4. **Reminders**: push token after `device.askForNotifications()`, then FCM and APNs. At most 3 a day, none between 10 pm and 8 am.
+5. **Community and Ask** (`services/community.ts`, `services/ask.ts`): repeat the word checks from `lib/validate.ts` on the server, in Tamil and Hindi too. The AI is called from the server only.
+6. **Download and delete my data** (`services/device.ts`, Profile > Privacy).
+
+## Saving her data
+`state/store.ts` keeps one `AppState` object and `services/storage.ts` writes it to the phone after every change. The quickest path: keep this as the offline copy, and in `state/actions.ts` also send each change to the server (each action is one write). On sign-in, load the server copy and put it in with `useApp.setState`.
+
+Before launch: AsyncStorage is **not encrypted**. Move the on-phone copy to an encrypted store (for example MMKV with a key in expo-secure-store). The server must be in India and encrypted, because the consent page says so.
+
+## Lock screen texts
+A push only ever says one of these. Never the words period, pregnancy or any symptom.
+- "You have a new update"
+- "Your daily tip is ready"
+- "You have a reply"
+
+## Tamil and Hindi
+The language page saves her choice and the fonts for all three scripts are in the app. The words are English only: no translations were supplied. Move the text in `src/data` and the pages into an i18n library (for example i18next) when they arrive.
+
+## What each store needs
+Nothing here was run on a real phone or built as an installable file: this was made on a machine without Android Studio or a Mac. Both JavaScript bundles build, and pages were checked in the web preview at iPhone size. **First job: run it on one Android phone and one iPhone.**
+
+| | Android | iPhone |
+|---|---|---|
+| Account | Google Play Console, one payment | Apple Developer Program, yearly |
+| Build | Android Studio, or `eas build -p android` | A Mac with Xcode, or `eas build -p ios` |
+| App id | `in.femi9.app` in `app.json`: a placeholder, can't change after release | same |
+| Signing | Upload key, kept by Femi9. Never in the repo | Certificate and profile, EAS can manage them |
+| Push | Firebase project, `google-services.json` | APNs key |
+| Sign-in | Google client id with the signing key's SHA-1 | Google client id, plus Sign in with Apple (required next to Google) |
+| Store forms | Data safety, Health apps declaration, target age and content | App privacy, age rating, health claims |
+| Try on | 3 button and gesture navigation, a small cheap phone | A phone with a notch, and Face ID |
+
+Both stores ask for a privacy policy link and a way to delete the account from outside the app. The app has users under 18, so have legal check the Families policy and Indian child data rules before the forms are filled in.
+
+Phone differences already handled: safe areas, keyboard, Android's back button (closes a sheet first), date and time pickers, notification permission, Face ID text, Apple button hidden on Android.
+
+## Differences from the board
+- Font: the board and its style guide use **Anek** (Latin, Tamil, Devanagari), so the app does too.
+- A teen is now asked her name (`/name`), because her parent's page uses it. The board has no such page in the teen flow.
+- Hormonal birth control is never asked, though the PRD hides ovulation for women who use it. Add a question with the id `hormonal` and the rule works.
+- There is no page to add a check-up. One sample visit stands in (`components/visits.ts`).
+- "Born early" doesn't ask how early: 4 weeks is assumed for the growth chart.
