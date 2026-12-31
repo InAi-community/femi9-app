@@ -24,7 +24,7 @@
     },
     "web": { "output": "single", "bundler": "metro" },
     "plugins": [
-      "expo-router",
+      ["expo-router", { "sitemap": false }],
       "expo-font",
       "expo-secure-store",
       ["expo-local-authentication", { "faceIDPermission": "Unlock Femi9 with Face ID." }],

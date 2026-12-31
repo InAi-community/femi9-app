@@ -62,8 +62,9 @@ export default function Root() {
     return () => sub.remove();
   }, []);
 
-  useEffect(() => { if (to) router.replace(to as Href); }, [to]);
   const ready = fonts && loaded;
+  // Not before the pages are there, or the move is lost.
+  useEffect(() => { if (ready && to) router.replace(to as Href); }, [ready, to]);
   useEffect(() => { if (ready) SplashScreen.hideAsync().catch(() => { /* already gone */ }); }, [ready]);
   if (!ready) return null;
 
