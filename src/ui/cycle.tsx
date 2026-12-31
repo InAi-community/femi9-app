@@ -5,6 +5,7 @@ import type { DayKind } from '@/lib/cycle';
 import { addDays, addMonths, daysInMonth, fmtFull, fmtWeekdayShort, type ISODate, makeISO, MONTHS, parts, weekday } from '@/lib/dates';
 import { color, dayRow, motion, paint, space } from '@/styles/tokens';
 import { LookContext, Pic, RoundButton } from './basics';
+import { buzz, Float, isCalm } from './motion';
 import { Press } from './press';
 import { T } from './text';
 
@@ -110,7 +111,7 @@ const RING: Record<DayKind, [fill: string, stroke: string, width: number, r: num
 /** The ring draws itself the first time it is seen, once a day. */
 let drawnOn = '';
 function useDraw(count: number) {
-  const [shown, setShown] = useState(() => (drawnOn === new Date().toDateString() || process.env.EXPO_PUBLIC_STILL ? count : 0));
+  const [shown, setShown] = useState(() => (drawnOn === new Date().toDateString() || isCalm() ? count : 0));
   useEffect(() => {
     drawnOn = new Date().toDateString();
     if (shown >= count) return;
@@ -127,9 +128,10 @@ export function CycleRing({ kinds, day, label, children }: { kinds: DayKind[]; d
     return { k, cx: +(150 + 134 * Math.sin(a)).toFixed(1), cy: +(150 - 134 * Math.cos(a)).toFixed(1) };
   }), [kinds]);
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={label} style={{ width: 300, height: 300, alignSelf: 'center', transform: [{ scale: 0.89 }], marginTop: -46, marginBottom: -17 }}>
+    <View style={{ width: 300, height: 300, alignSelf: 'center', transform: [{ scale: 0.89 }], marginTop: -46, marginBottom: -17 }}>
+      <Press href="/track" onPress={() => buzz('pick')} scale={0.985} accessibilityLabel={label} accessibilityHint="Opens Track" style={StyleSheet.absoluteFill}>
       <View style={{ position: 'absolute', left: 40, top: 40, width: 220, height: 220, borderRadius: 110, backgroundImage: paint.orb, boxShadow: '0px 26px 60px -8px rgba(104,72,190,0.5), 0px 0px 70px rgba(255,255,255,0.75)' }} />
-      <Pic name="v-orb" style={{ position: 'absolute', left: 34, top: 34, width: 232, height: 232, opacity: 0.92 }} />
+      <Float drift={0} swell={0.018} style={{ position: 'absolute', left: 34, top: 34, width: 232, height: 232 }}><Pic name="v-orb" style={{ width: 232, height: 232, opacity: 0.92 }} /></Float>
       <View style={{ position: 'absolute', left: 36, top: 40, width: 228, height: 220, borderRadius: 114, backgroundImage: paint.veil }} />
       <Svg width={300} height={300} viewBox="0 0 300 300" style={{ position: 'absolute', overflow: 'visible' }}>
         <Defs><RadialGradient id="sun"><Stop offset="0.2" stopColor={color.sun} stopOpacity={0.75} /><Stop offset="1" stopColor={color.sun} stopOpacity={0} /></RadialGradient></Defs>
@@ -141,6 +143,7 @@ export function CycleRing({ kinds, day, label, children }: { kinds: DayKind[]; d
         })}
       </Svg>
       <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>{children}</View>
+      </Press>
     </View>
   );
 }

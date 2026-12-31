@@ -1,20 +1,19 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, View } from 'react-native';
+import { Animated, Easing, View } from 'react-native';
 import { MomentPage, RoundHead } from '@/components/stages/parts';
 import { paint } from '@/styles/tokens';
-import { Button, goUp, Screen, T, TopBar, useFrameUi } from '@/ui';
+import { Button, goUp, Screen, T, TopBar, useCalm, useFrameUi } from '@/ui';
 
 const IN = 4, OUT = 6, MINUTES = 5;
 
 /** D52. The circle grows and shrinks with the breath, unless the phone is set to reduce motion. */
 export default function WindDown() {
   const [at, setAt] = useState<number>(useFrameUi()('at', 0));
-  const [still, setStill] = useState(!!process.env.EXPO_PUBLIC_STILL);
+  const still = useCalm();
   const size = useState(() => new Animated.Value(still ? 1 : 0.82))[0];
   const second = at % (IN + OUT);
   const breathingIn = second < IN;
   const done = at >= MINUTES * 60;
-  useEffect(() => { AccessibilityInfo.isReduceMotionEnabled().then((on) => on && setStill(true)).catch(() => { /* keep moving */ }); }, []);
   useEffect(() => {
     if (done) return;
     const id = setInterval(() => setAt((n) => n + 1), 1000);

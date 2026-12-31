@@ -17,6 +17,7 @@ export default function Help() {
         <Row icon="lock" title="Privacy team" sub={EMAIL.privacy} onPress={() => write(EMAIL.privacy)} />
         <Row icon="doc" title="Terms" href="/legal?doc=terms" />
         <Row icon="doc" title="Privacy Policy" href="/legal" />
+        {!!process.env.EXPO_PUBLIC_TEST_BUILD && <Row icon="sliders" title="All screens" sub="Test build only" href="/screens" />}
       </Rows>
       <Fine>{`For a health emergency, call ${PHONE.emergency} or go to the nearest hospital.`}</Fine>
       <Fine>{`Version ${(Constants.expoConfig?.version ?? '1.0').replace(/\.0$/, '')}`}</Fine>

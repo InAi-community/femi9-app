@@ -3,6 +3,7 @@ export * from './basics';
 export * from './choices';
 export * from './cycle';
 export * from './fields';
+export * from './motion';
 export * from './nav';
 export { monthOf, pick } from './picker';
 export * from './press';

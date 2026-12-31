@@ -6,7 +6,7 @@ import { useOnline } from '@/lib/use-online';
 import { lastSeven } from '@/state/selectors';
 import { useApp, useToday } from '@/state/store';
 import { paint } from '@/styles/tokens';
-import { Banner, Fine, glass, Hello, Icon, type ImageName, Pic, Press, Section, T, TextLink, useSheet, WeekDots } from '@/ui';
+import { Banner, Fine, Float, glass, Hello, Icon, type ImageName, Pic, Press, Section, T, TextLink, useSheet, WeekDots } from '@/ui';
 
 export function Greeting() {
   const name = useApp((s) => s.profile.name);
@@ -63,7 +63,7 @@ export function StageArticles() {
 /** The baby in its bubble. */
 export const BabyBubble = ({ image, alt, size, pic }: { image: ImageName; alt?: string; size: number; pic: number }) => (
   <View style={{ width: size, height: size, borderRadius: size / 2, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: '#fff', backgroundImage: paint.baby, boxShadow: '0px 0px 0px 9px rgba(255,255,255,0.22), 0px 26px 50px -14px rgba(74,44,140,0.55), inset 0px -14px 34px rgba(150,118,226,0.35)' }}>
-    <Pic name={image} alt={alt} style={{ width: pic, height: pic }} />
+    <Float drift={4}><Pic name={image} alt={alt} style={{ width: pic, height: pic }} /></Float>
   </View>
 );
 /** One big line on Home, with small words under it. */

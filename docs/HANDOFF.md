@@ -78,6 +78,9 @@ Both stores ask for a privacy policy link and a way to delete the account from o
 
 Phone differences already handled: safe areas, keyboard, Android's back button (closes a sheet first), date and time pickers, notification permission, Face ID text, Apple button hidden on Android.
 
+## Trying it on an Android phone
+`.github/workflows/android-test-build.yml` builds an installable file after every push and puts it on the `test-build` release as `femi9-test.apk`. It has its own name and id (`in.femi9.app.test`), sample data, and an "All screens (test)" link on the first page. It is signed with the public debug key: never send it to a store. Before launch, delete the release and the workflow, or point it at your own signing.
+
 ## Differences from the board
 - Font: the board and its style guide use **Anek** (Latin, Tamil, Devanagari), so the app does too.
 - A teen is now asked her name (`/name`), because her parent's page uses it. The board has no such page in the teen flow.

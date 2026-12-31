@@ -3,21 +3,20 @@ import { Animated, Easing, KeyboardAvoidingView, PanResponder, Pressable, Scroll
 import { useNavigation } from 'expo-router';
 import { color, motion, paint, shadow } from '@/styles/tokens';
 import { Lead, LookContext, RoundButton } from './basics';
+import { ms } from './motion';
 import { useBack, useSheet } from './nav';
 import { Press } from './press';
 import { useRoom } from './room';
 import { balanced, T } from './text';
 
-const still = !!process.env.EXPO_PUBLIC_STILL;
-
 /** The dimmed page and the panel that rises. Use Sheet; this is for panels with their own inside (the Google chooser). */
 export function SheetFrame({ children, onClose, label, tall }: { children: ReactNode; onClose: () => void; label?: string; /** Fills the screen up to this many px from the top (of an 844 px phone). */ tall?: number }) {
   const { height } = useWindowDimensions();
   const room = useRoom();
-  const y = useState(() => new Animated.Value(still ? 0 : height))[0];
-  useEffect(() => { Animated.timing(y, { toValue: 0, duration: motion.sheetIn, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(); }, [y]);
+  const y = useState(() => new Animated.Value(ms(height)))[0];
+  useEffect(() => { Animated.timing(y, { toValue: 0, duration: ms(motion.sheetIn), easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(); }, [y]);
   const shut = useCallback(() => {
-    Animated.timing(y, { toValue: height, duration: motion.sheetOut, easing: Easing.in(Easing.cubic), useNativeDriver: true }).start(() => onClose());
+    Animated.timing(y, { toValue: height, duration: ms(motion.sheetOut), easing: Easing.in(Easing.cubic), useNativeDriver: true }).start(() => onClose());
   }, [y, height, onClose]);
   useBack(shut);
   // On iPhone, swiping from the edge would leave the page while a sheet is open.

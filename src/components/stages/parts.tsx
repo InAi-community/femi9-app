@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { color, paint } from '@/styles/tokens';
-import { type ImageName, Lead, Moment, Press, Screen, T, TopBar } from '@/ui';
+import { buzz, type ImageName, Lead, Moment, Press, Screen, T, TopBar } from '@/ui';
 
 /** One picture, one line, one or two buttons. */
 export const MomentPage = ({ pic, title, text, back, foot }: { pic: ImageName; title: string; text: string; back?: string | true; foot: ReactNode }) => (
@@ -16,7 +16,7 @@ export const RoundHead = ({ title, children }: { title: string; children: string
 export function BigButton({ value, label, onPress, small }: { value?: string; label: string; onPress: () => void; small?: boolean }) {
   return (
     <View style={{ paddingTop: 22, paddingBottom: 14, alignItems: 'center' }}>
-      <Press onPress={onPress} accessibilityLabel={value ? `${value} ${label}` : label} style={{ width: 220, height: 220, borderRadius: 110, alignItems: 'center', justifyContent: 'center', backgroundColor: color.violet, backgroundImage: paint.bigButton, boxShadow: '0px 0px 0px 14px rgba(255,255,255,0.45), 0px 30px 50px -16px rgba(82,50,160,0.7)' }}>
+      <Press onPress={() => { buzz('kick'); onPress(); }} accessibilityLabel={value ? `${value} ${label}` : label} style={{ width: 220, height: 220, borderRadius: 110, alignItems: 'center', justifyContent: 'center', backgroundColor: color.violet, backgroundImage: paint.bigButton, boxShadow: '0px 0px 0px 14px rgba(255,255,255,0.45), 0px 30px 50px -16px rgba(82,50,160,0.7)' }}>
         {value ? <>
           <T c="white" w={300} style={small ? { fontSize: 64, lineHeight: 68, letterSpacing: -1.9 } : { fontSize: 84, lineHeight: 84, letterSpacing: -2.5 }}>{value}</T>
           <T c="white" w={600} style={{ fontSize: 17, lineHeight: 24 }}>{label}</T>

@@ -8,7 +8,7 @@ import { community } from '@/services/community';
 import { toggleLiked } from '@/state/actions';
 import { get, useApp } from '@/state/store';
 import { color } from '@/styles/tokens';
-import { Fine, glass, Icon, type IconName, type ImageName, Pic, Press, showToast, T, useFrameUi, useSheet } from '@/ui';
+import { buzz, Fine, glass, Icon, type IconName, type ImageName, Pic, Pop, Press, showToast, T, useFrameUi, useSheet } from '@/ui';
 
 export const allPosts = [...POSTS, TEEN_POST];
 export const postOf = (id?: string) => allPosts.find((p) => p.id === id);
@@ -22,7 +22,7 @@ export const askHref = (id: string) => `/community/${get().chats[id]?.length ? '
 
 const Act = ({ icon, label, on, onPress, end, hint }: { icon: IconName; label: string; on?: boolean; onPress: () => void; end?: boolean; hint: string }) => (
   <Press scale={1} pressedStyle={{ opacity: 0.6 }} accessibilityLabel={hint} accessibilityState={{ selected: !!on }} onPress={onPress} style={[{ flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 44, minWidth: 52 }, end && { marginLeft: 'auto' }]}>
-    <Icon name={icon} c={on ? 'violet' : 'ink3'} fill={on ? color.violet : 'none'} /><T c="ink3" style={{ fontSize: 15, lineHeight: 21 }}>{label}</T>
+    <Pop on={on} by={1.25}><Icon name={icon} c={on ? 'violet' : 'ink3'} fill={on ? color.violet : 'none'} /></Pop><T c="ink3" style={{ fontSize: 15, lineHeight: 21 }}>{label}</T>
   </Press>
 );
 /** Like, Ask us, Share. Under 18s have no Ask us. */
@@ -30,7 +30,7 @@ export function PostActions({ post }: { post: Post }) {
   const liked = useApp((s) => s.liked.includes(post.id));
   const teen = useApp((s) => s.stage === 'teen');
   const { open } = useSheet();
-  const like = () => { toggleLiked(post.id); community.like(post.id, !liked).catch(() => { toggleLiked(post.id); showToast({ text: 'You’re offline. Try again soon.', icon: 'wifi' }); }); };
+  const like = () => { buzz('pick'); toggleLiked(post.id); community.like(post.id, !liked).catch(() => { toggleLiked(post.id); showToast({ text: 'You’re offline. Try again soon.', icon: 'wifi' }); }); };
   const ask = () => (get().consent.comment ? router.push(askHref(post.id) as never) : open('comment-consent', { post: post.id }));
   return (
     <View style={{ flexDirection: 'row', gap: 22, marginTop: 18 }}>

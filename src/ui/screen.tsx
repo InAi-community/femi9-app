@@ -7,6 +7,7 @@ import { useApp } from '@/state/store';
 import { color, paint } from '@/styles/tokens';
 import { Icon, type IconName, LookContext, RoundButton } from './basics';
 import { goUp, useSheet } from './nav';
+import { Rise } from './motion';
 import { Press } from './press';
 import { useKeyboardOpen, useRoom } from './room';
 import { T } from './text';
@@ -64,6 +65,8 @@ export function Screen({ children, look = '', tab, foot, under, over, footStyle,
   const chat = stickToEnd !== undefined;
   useEffect(() => { if (chat) own.current?.scrollToEnd({ animated: false }); }, [chat, stickToEnd]);
   const showTabs = tab && !typing;
+  // Home settles in softly when the app opens. Other pages slide or fade as a whole.
+  const Holder = tab === 'Home' ? Rise : View;
   return (
     <View style={[s.fill, { backgroundColor: color.mist, backgroundImage: look === 'calm' ? paint.calm : look === 'welcome' ? paint.welcome : paint.page }]}>
       <StatusBar style={look === 'st' ? 'light' : 'dark'} />
@@ -74,11 +77,13 @@ export function Screen({ children, look = '', tab, foot, under, over, footStyle,
           <View style={s.fill}>
             <LookContext.Provider value={look}>
               {children && (
+                <Holder style={s.fill}>
                 <ScrollView ref={scrollRef ?? own} style={{ marginTop: room.top }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
                   onContentSizeChange={chat ? () => own.current?.scrollToEnd({ animated: false }) : undefined}
                   contentContainerStyle={{ flexGrow: 1, paddingTop: 8, paddingHorizontal: 24, gap: gap ?? GAP[look] ?? 32, paddingBottom: foot ? (tab ? room.tabs + 92 : 148 + room.foot) : tab ? room.tabs + 40 : 40 + room.bottom / 2 }}>
                   {children}
                 </ScrollView>
+                </Holder>
               )}
             </LookContext.Provider>
             {foot && (

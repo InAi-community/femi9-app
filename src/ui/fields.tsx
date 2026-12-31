@@ -3,6 +3,7 @@ import { Animated, type KeyboardTypeOptions, ScrollView, type ScrollViewInstance
 import { fmtFull, fmtLong, fmtTime, type ISODate } from '@/lib/dates';
 import { color, motion, radius, shadow } from '@/styles/tokens';
 import { ErrorLine, Icon } from './basics';
+import { buzz, isCalm } from './motion';
 import { pick } from './picker';
 import { Press } from './press';
 import { font, scriptOf, T } from './text';
@@ -67,6 +68,8 @@ export function Shake({ on, children, style }: { on: boolean; children: ReactNod
   const x = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     if (!on) return;
+    buzz('wrong');
+    if (isCalm()) return;
     Animated.sequence([-6, 6, -6, 0].map((toValue) => Animated.timing(x, { toValue, duration: motion.shake / 4, useNativeDriver: true }))).start();
   }, [on, x]);
   return <Animated.View style={[style, { transform: [{ translateX: x }] }]}>{children}</Animated.View>;

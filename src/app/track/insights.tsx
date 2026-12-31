@@ -8,7 +8,7 @@ import { toggleHiddenCycle } from '@/state/actions';
 import { topSymptoms, useCycle } from '@/state/selectors';
 import { useApp } from '@/state/store';
 import { color } from '@/styles/tokens';
-import { Button, Fine, Key, Moment, Option, Row, Rows, Screen, Section, Sheet, showToast, Stat, T, Title, useFrameUi, useSheet } from '@/ui';
+import { Button, Fine, Key, Moment, Option, Row, Rows, Screen, Section, Sheet, showToast, Stat, Steps, T, Title, useFrameUi, useSheet } from '@/ui';
 
 const NEED = LIMITS.cyclesForInsights;
 const PILL = { p: { backgroundColor: color.period }, f: { backgroundColor: color.fertile, borderWidth: 1, borderColor: color.amber }, '': { backgroundColor: color.violetSoft } };
@@ -29,7 +29,7 @@ export default function Insights() {
         <TrackTabs on="Insights" />
         <Moment pic="v-orb" title={`${n} of ${NEED} cycles logged`} extra={
           <View style={{ flexDirection: 'row', gap: 6, width: 220, marginTop: 26 }}>
-            {Array.from({ length: NEED }, (_, i) => <View key={i} style={{ flex: 1, height: 5, borderRadius: 3, backgroundColor: i < n ? color.violet : 'rgba(106,72,184,0.2)' }} />)}
+            <Steps n={n} of={NEED} />
           </View>
         }>After {NEED}, you’ll see your averages and what you log most.</Moment>
         {hidden > 0 && <Rows><Row title="Show a hidden cycle" sub={`${plural(hidden, 'cycle')} left out of your averages`} onPress={() => open('hide')} /></Rows>}

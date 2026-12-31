@@ -6,10 +6,9 @@ import { addDays, addMonths, fmtLong, type ISODate } from '@/lib/dates';
 import { dueDateError } from '@/lib/validate';
 import { finishQuestions, saveAnswer } from '@/state/actions';
 import { update, useApp, useToday } from '@/state/store';
-import { color } from '@/styles/tokens';
 import type { Answer, StageId } from '@/state/types';
 import {
-  Button, DateField, ErrorLine, Field, MonthGrid, MonthHead, monthOf, Option, Options, pick as pickDate, Screen, Stepper, T, Title, toggleMany, TopBar,
+  Button, DateField, ErrorLine, Field, MonthGrid, MonthHead, monthOf, Option, Options, pick as pickDate, Screen, Stepper, Steps, T, Title, toggleMany, TopBar,
 } from '@/ui';
 
 const stageOf = (id: string) => (Object.keys(FLOWS) as StageId[]).find((s) => FLOWS[s].includes(id))!;
@@ -73,7 +72,7 @@ export function QuestionScreen({ id }: { id: string }) {
     <Screen look="qs" foot={<><Button off={value === null || (Array.isArray(value) && !value.length)} onPress={tryNext}>{last ? 'Finish' : 'Next'}</Button><Button kind="text" onPress={() => next(null)}>{q.skip}</Button></>}>
       <TopBar back={back} middle={
         <View accessible accessibilityLabel={`Question ${n} of ${of}`} style={{ flex: 1, flexDirection: 'row', gap: 6, marginLeft: 8, marginRight: 18 }}>
-          {Array.from({ length: of }, (_, i) => <View key={i} style={{ flex: 1, height: 5, borderRadius: 3, backgroundColor: i < n ? color.violet : 'rgba(106,72,184,0.2)' }} />)}
+          <Steps n={n} of={of} />
         </View>
       } right={<T w={600} c="ink3" style={{ fontSize: 15, lineHeight: 21, minWidth: 44, textAlign: 'right' }}>{`${n} of ${of}`}</T>} />
       <Title sub={q.help}>{q.title}</Title>

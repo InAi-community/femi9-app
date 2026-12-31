@@ -6,6 +6,7 @@ import { ICONS, type IconName } from './icons';
 import { IMAGES, type ImageName } from './images';
 import { LOGO_PATH } from './logo-path';
 import { Press } from './press';
+import { Float, Rise, useCalm } from './motion';
 import { balanced, T } from './text';
 
 export type { IconName, ImageName };
@@ -190,7 +191,7 @@ export const ErrorLine = ({ children }: { children: ReactNode }) => (
 export function Moment({ pic, title, children, extra }: { pic: ImageName; title: ReactNode; children?: ReactNode; extra?: ReactNode }) {
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Pic name={pic} style={{ width: 190, height: 190, marginBottom: 14 }} />
+      <Rise by={0} style={{ marginBottom: 14 }}><Float><Pic name={pic} style={{ width: 190, height: 190 }} /></Float></Rise>
       <T v="pageTitle" center accessibilityRole="header" {...balanced}>{title}</T>
       {children != null && <Lead center style={{ maxWidth: 300 }}>{children}</Lead>}
       {extra}
@@ -200,11 +201,13 @@ export function Moment({ pic, title, children, extra }: { pic: ImageName; title:
 /** Grey shape while something loads. */
 export function Skeleton({ h, w = '100%', r = 14, style }: { h: number; w?: ViewStyle['width']; r?: number; style?: StyleProp<ViewStyle> }) {
   const at = useState(() => new Animated.Value(0))[0];
+  const still = useCalm();
   useEffect(() => {
+    if (still) return;
     const loop = Animated.loop(Animated.timing(at, { toValue: 1, duration: motion.loading, easing: Easing.linear, useNativeDriver: true }));
     loop.start();
     return () => loop.stop();
-  }, [at]);
+  }, [at, still]);
   return (
     <View accessibilityLabel="Loading" style={[{ height: h, width: w, borderRadius: r, backgroundColor: color.off, overflow: 'hidden' }, style]}>
       <Animated.View style={{ position: 'absolute', top: 0, bottom: 0, width: '100%', backgroundImage: 'linear-gradient(90deg, rgba(246,241,253,0), #F6F1FD 50%, rgba(246,241,253,0))', transform: [{ translateX: at.interpolate({ inputRange: [0, 1], outputRange: [-300, 300] }) }] }} />

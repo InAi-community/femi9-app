@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import { ADULT_STAGES, STAGES } from '@/data/stages';
 import type { StageId } from '@/state/types';
 import { color, paint } from '@/styles/tokens';
-import { Icon, type ImageName, Pic, Press, T } from '@/ui';
+import { buzz, Icon, type ImageName, Pic, Pop, Press, T } from '@/ui';
 
 /** A glass bubble with a stage's picture. */
 export function Lens({ image, on, size = 104 }: { image: ImageName; on?: boolean; size?: number }) {
@@ -22,8 +22,8 @@ export function StageGrid({ value, onChange, current }: { value: StageId; onChan
         const s = STAGES[id];
         const on = id === value;
         return (
-          <Press key={id} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => onChange(id)} style={{ width: '50%', paddingHorizontal: 4, alignItems: 'center' }}>
-            <Lens image={s.image as ImageName} on={on} size={84} />
+          <Press key={id} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => { buzz('pick'); onChange(id); }} style={{ width: '50%', paddingHorizontal: 4, alignItems: 'center' }}>
+            <Pop on={on} by={1.05}><Lens image={s.image as ImageName} on={on} size={84} /></Pop>
             <T center w={600} style={{ lineHeight: 21, marginTop: 9, color: on ? '#4A2A92' : color.ink }}>{s.name}</T>
             <T center c="ink3" style={{ fontSize: 14.5, lineHeight: 19 }}>{id === current ? 'Your stage now' : s.hint}</T>
           </Press>

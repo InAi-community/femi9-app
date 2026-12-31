@@ -3,6 +3,7 @@ import { Animated } from 'react-native';
 import { create } from 'zustand';
 import { LIMITS } from '@/data/limits';
 import { color, motion } from '@/styles/tokens';
+import { buzz, ms } from './motion';
 import { Icon, type IconName, TextLink } from './basics';
 import { useRoom } from './room';
 import { T } from './text';
@@ -20,8 +21,10 @@ export function ToastHost() {
   useEffect(() => {
     if (!toast) return;
     seen.setValue(0);
-    Animated.timing(seen, { toValue: 1, duration: motion.toastIn, useNativeDriver: true }).start();
-    const id = setTimeout(hideToast, LIMITS.toastMs);
+    const go = (toValue: number) => Animated.timing(seen, { toValue, duration: ms(motion.toastIn), useNativeDriver: true });
+    go(1).start();
+    if (!toast.icon) buzz('done');
+    const id = setTimeout(() => go(0).start(({ finished }) => finished && hideToast()), LIMITS.toastMs);
     return () => clearTimeout(id);
   }, [toast, seen]);
   if (!toast) return null;

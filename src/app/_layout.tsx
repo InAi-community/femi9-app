@@ -10,7 +10,7 @@ import { DRAW_BARS, DRAWN_INSETS } from '@/dev/phone-bars';
 import { hydrate, hydrateDemo, startSaving, useApp } from '@/state/store';
 import { FONTS } from '@/styles/fonts';
 import { color, motion } from '@/styles/tokens';
-import { showToast, type Toast, ToastHost } from '@/ui';
+import { showToast, type Toast, ToastHost, useCalm } from '@/ui';
 import { PickerHost } from '@/ui/picker';
 import { SheetsContext } from '@/ui/screen';
 
@@ -46,6 +46,7 @@ export default function Root() {
   const loaded = useApp((s) => s.loaded);
   const { frame } = useGlobalSearchParams<{ frame?: string }>();
   const to = useGuard();
+  const calm = useCalm();
 
   useEffect(() => {
     startSaving();
@@ -74,8 +75,8 @@ export default function Root() {
   return (
     <Insets>
       <SheetsContext.Provider value={SHEETS}>
-        <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', animationDuration: motion.page, contentStyle: { backgroundColor: color.mist } }}>
-          <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+        <Stack screenOptions={{ headerShown: false, animation: calm ? 'none' : 'slide_from_right', animationDuration: motion.page, contentStyle: { backgroundColor: color.mist } }}>
+          <Stack.Screen name="(tabs)" options={{ animation: calm ? 'none' : 'fade' }} />
         </Stack>
         {/* Nothing she shouldn't see shows, even for a moment, while the guard sends her on. */}
         {to && <View style={[StyleSheet.absoluteFill, { backgroundColor: color.mist }]} />}
