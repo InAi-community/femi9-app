@@ -123,10 +123,13 @@ export function cycleInfo(input: CycleInput): CycleInfo {
   };
 }
 
+/** The ring stays readable up to this many dots. A longer wait keeps today on the last one. */
+const RING_DAYS = 45;
+
 /** One entry for each day of this cycle, for the ring. */
 export function ringKinds(c: CycleInfo, teen = false): DayKind[] {
   const total = teen ? diffDays(c.start, c.nextTo) + 1 : c.length;
-  return Array.from({ length: Math.max(total, c.day) }, (_, i) => {
+  return Array.from({ length: Math.max(total, Math.min(c.day, RING_DAYS)) }, (_, i) => {
     const date = addDays(c.start, i);
     if (i < c.periodLength) return 'period';
     if (teen) return date >= c.nextFrom && date <= c.nextTo ? 'periodLikely' : 'plain';

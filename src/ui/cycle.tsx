@@ -135,7 +135,7 @@ export function CycleRing({ kinds, day, label, children }: { kinds: DayKind[]; d
         <Defs><RadialGradient id="sun"><Stop offset="0.2" stopColor={color.sun} stopOpacity={0.75} /><Stop offset="1" stopColor={color.sun} stopOpacity={0} /></RadialGradient></Defs>
         <Circle cx={150} cy={150} r={134} fill="none" stroke="#fff" strokeWidth={1.5} />
         {dots.slice(0, shown).map(({ k, cx, cy }, i) => {
-          if (i + 1 === day) return <G key={i}><Circle cx={cx} cy={cy} r={25} fill="url(#sun)" /><Circle cx={cx} cy={cy} r={11.5} fill={color.sun} stroke="#fff" strokeWidth={2.5} /></G>;
+          if (i + 1 === Math.min(day, kinds.length)) return <G key={i}><Circle cx={cx} cy={cy} r={25} fill="url(#sun)" /><Circle cx={cx} cy={cy} r={11.5} fill={color.sun} stroke="#fff" strokeWidth={2.5} /></G>;
           const [fill, stroke, w, r] = RING[k];
           return <Circle key={i} cx={cx} cy={cy} r={r} fill={fill} stroke={stroke} strokeWidth={w} />;
         })}

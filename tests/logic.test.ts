@@ -53,6 +53,7 @@ describe('cycle', () => {
     const teen = cycleInfo({ today, periods, teen: true });
     expect(teen.ovulation).toBeNull();
     expect(ringKinds(teen, true)).not.toContain('fertile');
+    expect(ringKinds({ ...teen, day: 1200 }, true)).toHaveLength(45);
     for (let i = -30; i < 40; i++) expect(['fertile', 'ovulation']).not.toContain(dayKind(teen, periods, addDays(today, i)));
     expect(teenCountdown(teen)).toMatchObject({ from: 14, to: 17 });
   });
